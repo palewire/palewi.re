@@ -2,9 +2,9 @@
 title: The US has escaped the worst of global heat waves. Here's why.
 slug: us-escaped-worst-of-global-heat-waves
 published_at: '2026-12-16T03:00:00-08:00'
-repr_image: https://palewi.re/static/img/us-escaped-worst-of-global-heat-waves.jpg
+repr_image: https://palewi.re/static/img/us-escaped-worst-of-global-heat-waves.png
 ---
-<img src="/static/img/us-escaped-worst-of-global-heat-waves.jpg" alt="Screenshot of the Reuters special report page, showing a person in a U.S. flag shirt walking through a spray of water under the headline 'The US has escaped the worst of global heat waves. Here's why.'">
+<img src="/static/img/us-escaped-worst-of-global-heat-waves.png" alt="Screenshot of the Reuters special report page, showing a person in a U.S. flag shirt walking through a spray of water under the headline 'The US has escaped the worst of global heat waves. Here's why.'">
 
 <p>Otto von Bismarck almost certainly never said, “God watches over fools, drunkards and the United States.”</p>
 
