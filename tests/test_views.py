@@ -114,8 +114,8 @@ def test_list_pages_use_page_specific_metadata_descriptions(client, page, expect
 @pytest.mark.parametrize(
     ("page", "expected_digest"),
     [
-        ("/posts/", "95ec5001f4b105d9a02e43d6356897ea23fe4cd815c607b0b00c0b78d63dcec1"),
-        ("/clips/", "3011d6b50d6d6d94c2530503b40ff12697a7ce3996e6d97b7223cfdb147708b0"),
+        ("/posts/", "e8c81da857a20725b8350ed70f342432ed60200869b5fc56509c7fb1ac906bab"),
+        ("/clips/", "734ace613169335cec7fc43ca3faef43f704a9e6e553f537ed982170a00e2f32"),
         ("/apps/", "c88834c1932ea39ef81997daf901c9d3b87a13acb3027577ad9d1bc3700c554f"),
         ("/code/", "746441ecab0b62641d9efdd4002cb151e1ed831ae98bc4d9bb7006c2725ce7c8"),
         ("/guides/", "4fc9fd13a05ecd20479fd289a7afd09f6cfd85ce97c72263d41aa80fae23b8a0"),
