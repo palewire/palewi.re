@@ -63,9 +63,9 @@ show_missing = true
 # in every case. Treat the known framework gaps as errors too, so the check
 # cannot pass with diagnostics.
 [tool.ty.rules]
-unresolved-attribute = "error"
+missing-attribute = "error"
 invalid-argument-type = "error"
 invalid-assignment = "error"
-invalid-method-override = "error"
+incompatible-method-override = "error"
 no-matching-overload = "error"
-unresolved-import = "error"
+import-not-found = "error"
