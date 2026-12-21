@@ -915,6 +915,10 @@ code:
   url: https://github.com/datadesk/latimes-pluggablemaps-uscounties
   description: A pluggable GeoDjango app with the boundaries of United States counties
   type: inactive
+- title: population-exposure
+  url: https://github.com/palewire/population-exposure
+  description: Estimate how many people are in any given area
+  type: python
 - title: prefect-flow-template
   url: https://github.com/biglocalnews/prefect-flow-template
   description: A template repository with all the fundamentals needed to develop and deploy a Python data-processing

@@ -117,7 +117,7 @@ def test_list_pages_use_page_specific_metadata_descriptions(client, page, expect
         ("/posts/", "e8c81da857a20725b8350ed70f342432ed60200869b5fc56509c7fb1ac906bab"),
         ("/clips/", "219788323a46e228973eea94c9d74a2978bc7dc1795642136a55fc47b7de3edb"),
         ("/apps/", "c88834c1932ea39ef81997daf901c9d3b87a13acb3027577ad9d1bc3700c554f"),
-        ("/code/", "746441ecab0b62641d9efdd4002cb151e1ed831ae98bc4d9bb7006c2725ce7c8"),
+        ("/code/", "0ff34733bf29e83eaa2b3358d80da63cc07b14f769f2ab54d0aeaaeea6f148e1"),
         ("/guides/", "4fc9fd13a05ecd20479fd289a7afd09f6cfd85ce97c72263d41aa80fae23b8a0"),
         ("/docs/", "bced3578a4a815d297afebd115ce705f82f366e5807eab902af66ad5f332a5b3"),
         ("/talks/", "48380cd16844c2168e95c4a43eb02dd123e547cd18462a9b652625b5f2b0b23d"),
