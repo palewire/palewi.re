@@ -220,6 +220,11 @@ docs:
   repository_url: https://github.com/datadesk/nws-wwa
   description: Download watch, warning and advisory data from the National Weather
     Service
+- title: population-exposure
+  type: software
+  url: https://palewi.re/docs/population-exposure/
+  repository_url: https://github.com/palewire/population-exposure
+  description: Estimate how many people are in any given area
 - title: prefect-flow-template
   type: software
   url: https://github.com/biglocalnews/prefect-flow-template/wiki
