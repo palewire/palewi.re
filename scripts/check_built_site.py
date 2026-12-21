@@ -63,6 +63,7 @@ WORKER_ASSET_PATHS = frozenset(
         "/docs/noaa-wildfires/",
         "/docs/nws-aurora/",
         "/docs/nws-wwa/",
+        "/docs/population-exposure/",
         "/docs/python-googlegeocoder/",
         "/docs/python-muckrock/",
         "/docs/refinitiv-data-python-cookbook/",
