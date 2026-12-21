@@ -4,7 +4,7 @@ slug: introducing-population-exposure
 published_at: '2026-12-21T03:18:29-08:00'
 repr_image: https://palewi.re/static/img/introducing-population-exposure.png
 ---
-<img src="/static/img/introducing-population-exposure.png" alt="Screenshot of the population-exposure documentation page, showing a globe of the Americas with bars rising from the map to show how many people live in each half-degree cell, and a chart of the share of global population by heat stress level.">
+<img src="/static/img/introducing-population-exposure.png" alt="Screenshot of a web browser showing the population-exposure documentation page, with a globe centered on Asia where bars rise from the map to show how many people live in each half-degree cell.">
 
 <p>Today, I'm happy to release <a href="https://palewi.re/docs/population-exposure/"><em>population-exposure</em></a>, an open-source software library that makes it easier to estimate how many people live inside any area on a map.</p>
 
