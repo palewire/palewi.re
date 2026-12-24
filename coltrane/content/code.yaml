@@ -3,6 +3,10 @@ code:
   url: https://observablehq.com/@palewire/10-print-chr-205-5-rnd-1-goto-10-run
   description: A popular one-line script for the Commodore 64
   type: javascript
+- title: 101domain-mcp
+  url: https://github.com/palewire/101domain-mcp
+  description: Reach 101domain's hosted MCP server from OpenClaw to look up and manage domains. Unofficial.
+  type: javascript
 - title: 2018-year-in-review
   url: https://observablehq.com/@palewire/2018-year-in-review-the-los-angeles-times-master-branch
   description: A streamgraph of the Los Angeles Times' master branch
