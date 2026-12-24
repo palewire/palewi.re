@@ -826,6 +826,10 @@ code:
   url: https://github.com/datadesk/noaa-wildfires
   description: Download wildfires data from NOAA satellites
   type: python
+- title: notmuch-search
+  url: https://github.com/palewire/notmuch-search
+  description: Search a notmuch email archive, on this machine or over SSH. Read-only. Unofficial.
+  type: javascript
 - title: nrol-39-logo
   url: https://github.com/palewire/nrol-39-logo
   description: A vector PDF of the official mission logo of NROL-39 released via FOIA
