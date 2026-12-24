@@ -75,6 +75,11 @@ code:
   url: https://observablehq.com/collection/@palewire/baseball
   description: Abstracting America's pastime
   type: javascript
+- title: bluesky-search
+  url: https://github.com/palewire/bluesky-search
+  description: Search Bluesky posts, find who shared an article, and sweep a site for links to it. An
+    OpenClaw plugin with a bundled skill.
+  type: javascript
 - title: boundaries.latimes.com
   url: https://github.com/datadesk/boundaries.latimes.com
   description: An API that serves up local GIS data
@@ -200,6 +205,11 @@ code:
   url: https://github.com/palewire/cfb-gap-analysis
   description: College football's most imbalanced teams
   type: data
+- title: chartbeat-stats
+  url: https://github.com/palewire/chartbeat-stats
+  description: 'Read live audience stats from Chartbeat: top pages, referrers, geography and totals. Unofficial
+    and read-only.'
+  type: javascript
 - title: checkbook-la-watchdog
   url: https://github.com/datadesk/checkbook-la-watchdog
   description: "A periodically updated archive of financial data published by the city of Los Angeles' Checkbook LA portal"
@@ -564,6 +574,11 @@ code:
   url: https://github.com/palewire/go-big-with-github-actions
   description: Learn how to scale up your data pipelines using GitHub's Actions framework
   type: javascript
+- title: hacker-news-search
+  url: https://github.com/palewire/hacker-news-search
+  description: Search Hacker News stories and comments by words, link, site, author or date. Read-only, no
+    key.
+  type: javascript
 - title: helicopter-accident-analysis
   url: https://github.com/datadesk/helicopter-accident-analysis
   description: A Los Angeles Times analysis of helicopter accident rates
@@ -866,6 +881,11 @@ code:
   url: https://github.com/palewire/open-source-news-analysis
   description: How active are news nerds on GitHub?
   type: data
+- title: openclaw-plugin-template
+  url: https://github.com/palewire/openclaw-plugin-template
+  description: A GitHub template for OpenClaw plugins that bundle a skill, published to ClawHub from GitHub
+    Actions.
+  type: javascript
 - title: orchestral-motion.github.io
   url: https://github.com/orchestral-motion/orchestral-motion.github.io
   type: inactive
