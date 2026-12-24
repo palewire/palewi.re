@@ -53,6 +53,7 @@ omit = [
     "*/migrations/*",
     "*/staticfiles/*",
     "manage.py",
+    "scripts/check_suppression_inventory.py",
 ]
 
 [tool.coverage.report]
