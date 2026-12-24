@@ -830,6 +830,11 @@ code:
   url: https://github.com/palewire/notmuch-search
   description: Search a notmuch email archive, on this machine or over SSH. Read-only. Unofficial.
   type: javascript
+- title: notmuch-scribe
+  url: https://github.com/palewire/notmuch-scribe
+  description: Bring a notmuch email archive into OpenClaw Knowledge. Read-only. An OpenClaw plugin with a
+    bundled skill.
+  type: javascript
 - title: nrol-39-logo
   url: https://github.com/palewire/nrol-39-logo
   description: A vector PDF of the official mission logo of NROL-39 released via FOIA
