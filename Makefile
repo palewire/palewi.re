@@ -25,7 +25,7 @@ TALK_ASSET_DIR := talks
 ACCESSIBILITY_DIR := tools/accessibility
 
 .PHONY: accessibility-dependencies
-.PHONY: help bootstrap ci-bootstrap check-tools worker-dependencies check-cf cloudflare-check install hooks dotenv bake check-built-site serve new-post a11y check test lint typecheck django-check fmt archive-clips check-clip-archives preservation-inventory preservation-review media-archive-inventory media-archive-backup media-archive-verify media-archive-r2-sync media-archive-r2-verify media-archive-r2-recover static-worker-test static-worker-validate static-worker-preview-deploy static-worker-deploy static-worker-verify worker-test worker-validate worker-canary-deploy worker-verify-canary worker-delete-canary worker-same-zone-canary-deploy worker-attach-same-zone-canary worker-route-plan worker-attach-routes worker-verify-production worker-detach-routes worker-delete legacy-worker-test legacy-worker-validate legacy-worker-canary-deploy legacy-worker-delete legacy-worker-same-zone-canary-deploy legacy-worker-attach-same-zone-canary legacy-worker-verify-same-zone-canary legacy-worker-delete-same-zone-canary legacy-worker-route-plan legacy-worker-attach-routes legacy-worker-verify-production legacy-worker-detach-routes legacy-worker-delete
+.PHONY: help bootstrap ci-bootstrap check-tools worker-dependencies check-cf cloudflare-check install hooks dotenv bake check-built-site serve new-post a11y check test lint typecheck suppression-check django-check fmt archive-clips check-clip-archives preservation-inventory preservation-review media-archive-inventory media-archive-backup media-archive-verify media-archive-r2-sync media-archive-r2-verify media-archive-r2-recover static-worker-test static-worker-validate static-worker-preview-deploy static-worker-deploy static-worker-verify worker-test worker-validate worker-canary-deploy worker-verify-canary worker-delete-canary worker-same-zone-canary-deploy worker-attach-same-zone-canary worker-route-plan worker-attach-routes worker-verify-production worker-detach-routes worker-delete legacy-worker-test legacy-worker-validate legacy-worker-canary-deploy legacy-worker-delete legacy-worker-same-zone-canary-deploy legacy-worker-attach-same-zone-canary legacy-worker-verify-same-zone-canary legacy-worker-delete-same-zone-canary legacy-worker-route-plan legacy-worker-attach-routes legacy-worker-verify-production legacy-worker-detach-routes legacy-worker-delete
 
 
 .PHONY: preservation-inventory report-built-site-quality
@@ -68,6 +68,7 @@ help:
 	@echo "  test       Run tests only"
 	@echo "  lint       Run Ruff linter and format check"
 	@echo "  typecheck  Run ty static type analysis"
+	@echo "  suppression-check  Fail if lint or type-check suppressions grew past the baseline"
 	@echo "  fmt        Auto-format with Ruff"
 	@echo "  archive-clips  Archive clip URLs missing Wayback metadata"
 	@echo "  check-clip-archives  Confirm every clip has Wayback metadata"
@@ -182,7 +183,10 @@ a11y:
 	sed "s/127.0.0.1:8000/127.0.0.1:$(PORT)/g" .pa11yci.json > "$$config"; \
 	npm --prefix "$(ACCESSIBILITY_DIR)" run check -- --config "$$config"
 
-check: lint typecheck django-check check-clip-archives preservation-review test bake
+check: lint typecheck suppression-check django-check check-clip-archives preservation-review test bake
+
+suppression-check:
+	@"$$(command -v uv)" run python scripts/check_suppression_inventory.py
 
 test:
 	@env -u MEDIA_ARCHIVE_PATH "$$(command -v uv)" run --no-env-file pytest tests/

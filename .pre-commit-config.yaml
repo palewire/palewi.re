@@ -2,7 +2,7 @@
 exclude: ^coltrane/content/posts/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: fix-byte-order-marker
@@ -18,6 +18,8 @@ repos:
       - id: end-of-file-fixer
       - id: debug-statements
       - id: check-ast
+      - id: detect-private-key
+      - id: check-symlinks
 
   - repo: local
     hooks:

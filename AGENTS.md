@@ -37,7 +37,7 @@ When creating browser-framed lead art for a post from a public URL, load the
 
 ## Before finishing
 
-Run `make check`. This is the same set of lint, type, Django, and test checks
+Run `make check`. This is the same set of lint, type, suppression, Django, and test checks
 used by CI.
 
 Before opening or merging a pull request, apply exactly one changelog category:
