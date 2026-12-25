@@ -886,6 +886,10 @@ code:
   url: https://observablehq.com/collection/@palewire/downloaders
   description: Utilities to help do things
   type: javascript
+- title: obsidian-scribe
+  url: https://github.com/palewire/obsidian-scribe
+  description: Learn from an Obsidian vault into OpenClaw Knowledge. Read-only. Unofficial.
+  type: javascript
 - title: old-la-photos
   url: https://github.com/palewire/old-la-photos
   description: A bot that posts photographs from the Los Angeles Public Library's digital collection
