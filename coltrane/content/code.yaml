@@ -1059,6 +1059,10 @@ code:
   description: A Scrapy app to scrape campaign-finance data from the California Secretary of State’s CAL-ACCESS
     website
   type: inactive
+- title: setup-gdal
+  url: https://github.com/palewire/setup-gdal
+  description: GitHub Actions that set up GDAL for uv projects
+  type: python
 - title: sopr-activity
   url: https://github.com/palewire/sopr-activity
   description: A quick and dirty script for pulling down lobby disclosure docs filed with the Senate Office
