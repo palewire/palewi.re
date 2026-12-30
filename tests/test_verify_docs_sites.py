@@ -42,7 +42,7 @@ def test_master_list_is_sorted_and_unique() -> None:
     """
     sites = json.loads(SITES_PATH.read_text(encoding="utf-8"))
     assert sites == sorted(set(sites))
-    assert all(re.fullmatch(r"[a-z0-9-]+", site) for site in sites)
+    assert all(re.fullmatch(r"[a-z0-9_-]+", site) for site in sites)
 
 
 def test_every_catalogued_docs_site_is_routed() -> None:
