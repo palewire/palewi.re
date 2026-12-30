@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import worker, { handleRewrite, type FetchImplementation } from "../src/index";
-import config from "../cloudflare.config";
+import config, { productionRoutes } from "../cloudflare.config";
 
 const ORIGIN = "http://palewire-docs.s3-website-us-east-1.amazonaws.com";
 
@@ -66,13 +66,26 @@ describe("docs reverse proxy Worker", () => {
     expect(await response.text()).toBe("Error: no connection");
   });
 
-  it("keeps the deployed name, has no routes yet and rejects unknown modes", () => {
+  it("declares every live route and the live URL settings in production", () => {
     const production = config({ mode: "production", isPreview: false }).worker;
 
     expect(production.name).toBe("reverse-proxy");
-    expect(production.workersDev).toBe(false);
-    expect(production).not.toHaveProperty("triggers");
-    expect(config({ mode: "startup-canary", isPreview: false }).worker.name).toBe("palewire-reverse-proxy-canary");
+    expect(production.workersDev).toBe(true);
+    expect(production.previewUrls).toBe(true);
+    expect(new Set(productionRoutes).size).toBe(47);
+    expect(productionRoutes.every((route) => /^palewi\.re\/docs\/[a-z0-9-]+\/?\*$/.test(route))).toBe(true);
+    expect(production).toHaveProperty(
+      "triggers",
+      productionRoutes.map((pattern) => ({ type: "fetch", pattern, zone: "palewi.re" })),
+    );
+  });
+
+  it("keeps the canary and local modes off the live routes", () => {
+    const canary = config({ mode: "startup-canary", isPreview: false }).worker;
+
+    expect(canary.name).toBe("palewire-reverse-proxy-canary");
+    expect(canary).not.toHaveProperty("triggers");
+    expect(config({ mode: "development", isPreview: false }).worker).not.toHaveProperty("triggers");
     expect(() => config({ mode: "prodution", isPreview: false })).toThrow("Unknown reverse proxy Worker mode");
     expect(() => config({ mode: "production", isPreview: true })).toThrow("named canary mode");
   });

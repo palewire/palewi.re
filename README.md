@@ -353,14 +353,14 @@ testing, validation, and guarded deployment commands.
 removes `/docs` from the start of the path, adds it back to redirects from the
 bucket and allows cross-origin requests.
 
-This copy is not deployed by CI or by any Make target. Its config has no routes
-yet: the live Worker has several on `palewi.re`, and deploying an incomplete
-list could remove some. Copy the full list from the Cloudflare dashboard into
-`cloudflare.config.ts` before adding a deploy target.
+CI tests this Worker but does not deploy it. `cloudflare.config.ts` lists its
+routes, one for each documentation site. Add a new site's route there; one added
+only in the Cloudflare dashboard may be lost on the next deploy.
 
 ```bash
 make reverse-proxy-worker-test
 make reverse-proxy-worker-validate
+CONFIRM_REVERSE_PROXY_WORKER_DEPLOY=1 make reverse-proxy-worker-deploy
 ```
 
 ### Mastodon discovery Worker
