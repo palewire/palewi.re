@@ -303,7 +303,8 @@ from the historical export; do not edit it for new posts.
 Merges to `main` run the `deploy-static-site` CI job after Lint and Test pass.
 It verifies a same-zone redirect canary, builds Django's static output in
 `dist/`, deploys `workers/static-site`, attaches the generated
-`workers/legacy-redirects` route plan, and verifies production. The static
+`workers/legacy-redirects` route plan, and verifies production. It then deploys
+`workers/reverse-proxy` and checks every documentation site. The static
 Worker serves `palewi.re` and `www.palewi.re`. Django is a build-time
 publishing system; it does not serve the public site.
 
@@ -331,7 +332,7 @@ the token as your Cloudflare account allows. `cf auth whoami` does not need
 `CLOUDFLARE_ACCOUNT_ID`, so do not add that secret or variable yet.
 
 The cloud-agent setup and local bootstrap install the same locked Worker
-dependencies. All three Workers use project-local `cf` 1.0.0-beta.26,
+dependencies. All four Workers use project-local `cf` 1.0.0-beta.26,
 Vite 8.3.5, and `@cloudflare/vite-plugin` 2.0.0-beta.v.8; no global CLI install
 or Wrangler runtime dependency is needed. Use `npm exec -- cf` for Worker
 commands. This repository does not configure or deploy Cloudflare DNS, zones,
@@ -345,6 +346,28 @@ builds. `cloudflare.config.ts` owns its production and route-free preview modes;
 R2 media, Worker-first asset handling, and the four domain routes are
 preserved. See [the package guide](workers/static-site/README.md) for local
 testing, validation, and guarded deployment commands.
+
+### Documentation reverse proxy Worker
+
+`workers/reverse-proxy/` holds the `reverse-proxy` Worker, which serves every
+`palewi.re/docs/*` project site from the `palewire-docs` S3 website bucket. It
+removes `/docs` from the start of the path, adds it back to redirects from the
+bucket and allows cross-origin requests.
+
+`workers/reverse-proxy/sites.json` is the master list of documentation sites.
+Each name gets the route `palewi.re/docs/<name>*`. To add a site, add its name
+there, in alphabetical order, and merge; a route added only in the Cloudflare
+dashboard may be lost on the next deploy. A test fails if `docs.yaml` links to a
+`palewi.re/docs/` site that is not listed.
+
+Merges to `main` deploy the Worker and then request every listed site. The daily
+smoke test repeats that check.
+
+```bash
+make reverse-proxy-worker-test
+make reverse-proxy-worker-validate
+make reverse-proxy-worker-verify
+```
 
 ### Mastodon discovery Worker
 
@@ -370,7 +393,7 @@ uses a terminal `*` for each route to serve WebFinger requests with
 `404` for a suffix such as `webfinger-extra`; the wildcard cannot reach the
 upstream unless that path check succeeds.
 
-All three Workers require Node.js 24.22 or later in the Node 24 series and pin
+All four Workers require Node.js 24.22 or later in the Node 24 series and pin
 `cf` 1.0.0-beta.26, Vite 8.3.5, and `@cloudflare/vite-plugin`
 2.0.0-beta.v.8. The `cf` CLI and Vite plugin are beta releases. Run the
 project-local CLI with `npm exec -- cf` from a Worker directory. Authenticate

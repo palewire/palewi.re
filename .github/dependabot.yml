@@ -79,6 +79,21 @@ updates:
         update-types: ["minor", "patch"]
 
   - package-ecosystem: "npm"
+    directory: "/workers/reverse-proxy"
+    schedule:
+      interval: "monthly"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    # Major updates are left out, so each gets its own pull request.
+    groups:
+      npm-dependencies:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "npm"
     directory: "/workers/static-site"
     schedule:
       interval: "monthly"

@@ -212,6 +212,7 @@ def test_bootstrap_installs_locked_dependencies_without_global_wrangler(tmp_path
         tmp_path / "mastodon worker",
         tmp_path / "legacy worker",
         tmp_path / "static worker",
+        tmp_path / "reverse proxy worker",
     ]
     env_file = tmp_path / "local environment.env"
     env_file.touch()
@@ -223,6 +224,7 @@ def test_bootstrap_installs_locked_dependencies_without_global_wrangler(tmp_path
             "WORKER_DIR": str(worker_directories[0]),
             "LEGACY_WORKER_DIR": str(worker_directories[1]),
             "STATIC_WORKER_DIR": str(worker_directories[2]),
+            "REVERSE_PROXY_WORKER_DIR": str(worker_directories[3]),
             "LOCAL_ENV_FILE": str(env_file),
             "HOMEBREW_BIN": "",
         },
@@ -819,3 +821,33 @@ def test_static_worker_deploy_requires_confirmation(tmp_path: Path, target: str,
     assert len(calls) == 2
     assert calls[1]["args"] == ["exec", "--", "cf", "deploy", "--mode", mode, "--no-provision"]
     assert calls[1]["cwd"] == str(REPOSITORY_ROOT / "workers/static-site")
+
+
+def test_reverse_proxy_worker_deploy_requires_confirmation(tmp_path: Path) -> None:
+    """Check the docs proxy deployment with an offline npm stub.
+
+    Args:
+        tmp_path: Temporary directory supplied by pytest.
+
+    Returns:
+        None. Asserts refusal before npm and the production mode once confirmed.
+
+    Examples:
+        `make reverse-proxy-worker-deploy` does nothing until
+        CONFIRM_REVERSE_PROXY_WORKER_DEPLOY is set to 1.
+    """
+    log_path = tmp_path / "calls.jsonl"
+    env = _test_environment(tmp_path, log_path)
+    env.pop("CONFIRM_REVERSE_PROXY_WORKER_DEPLOY", None)
+    _write_fake_command(tmp_path / "fake bin", "npm")
+    refused = _run_make("reverse-proxy-worker-deploy", env=env)
+    assert refused.returncode != 0
+    assert "CONFIRM_REVERSE_PROXY_WORKER_DEPLOY" in refused.stderr
+    assert _read_calls(log_path) == []
+
+    env["CONFIRM_REVERSE_PROXY_WORKER_DEPLOY"] = "1"
+    allowed = _run_make("reverse-proxy-worker-deploy", env=env)
+    assert allowed.returncode == 0, allowed.stderr
+    calls = _read_calls(log_path)
+    assert calls[1]["args"] == ["exec", "--", "cf", "deploy", "--mode", "production", "--no-provision"]
+    assert calls[1]["cwd"] == str(REPOSITORY_ROOT / "workers/reverse-proxy")

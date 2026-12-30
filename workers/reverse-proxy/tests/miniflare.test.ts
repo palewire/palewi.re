@@ -1,0 +1,74 @@
+import { once } from "node:events";
+import { createServer } from "node:net";
+import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+let worker: ChildProcessWithoutNullStreams;
+let output = "";
+let port = 0;
+
+async function availablePort(): Promise<number> {
+  const server = createServer();
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const address = server.address();
+  server.close();
+  if (address === null || typeof address === "string") {
+    throw new Error("Could not reserve a Miniflare port.");
+  }
+  return address.port;
+}
+
+async function waitForWorker(): Promise<void> {
+  const started = Date.now();
+  while (Date.now() - started < 20_000) {
+    if (worker.exitCode !== null) {
+      throw new Error(`Miniflare exited before starting:\n${output}`);
+    }
+    try {
+      const response = await fetch(`http://127.0.0.1:${port}/docs/`, {
+        method: "OPTIONS",
+      });
+      if (response.status === 200) {
+        return;
+      }
+    } catch {
+      // The local workerd process is still starting.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error(`Miniflare did not start:\n${output}`);
+}
+
+beforeAll(async () => {
+  port = await availablePort();
+  worker = spawn(
+    process.execPath,
+    ["./node_modules/cf/bin/cf", "dev"],
+    { cwd: process.cwd(), env: { ...process.env, REVERSE_PROXY_DEV_PORT: String(port) } },
+  );
+  worker.stdout.on("data", (data: Buffer) => {
+    output += data.toString();
+  });
+  worker.stderr.on("data", (data: Buffer) => {
+    output += data.toString();
+  });
+  await waitForWorker();
+}, 30_000);
+
+afterAll(async () => {
+  if (worker.exitCode === null) {
+    worker.kill("SIGTERM");
+    await once(worker, "exit");
+  }
+});
+
+describe("Miniflare runtime", () => {
+  it("starts the module and answers OPTIONS without contacting S3", async () => {
+    const response = await fetch(`http://127.0.0.1:${port}/docs/`, { method: "OPTIONS" });
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("access-control-allow-methods")).toBe("GET, HEAD, OPTIONS");
+  });
+});
