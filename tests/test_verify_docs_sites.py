@@ -90,22 +90,37 @@ def test_checker_reports_broken_sites(page: Reply, redirect: Reply, expected: st
     assert expected in checker.problem("cpi")
 
 
-def test_main_exit_code(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """Fail only when a site that should work does not.
+def test_main_exit_code(tmp_path: Path) -> None:
+    """Fail when any site fails, and check a nested page where there is no home page.
 
     Args:
         tmp_path: Temporary directory supplied by pytest.
-        capsys: Output capture supplied by pytest.
 
     Returns:
-        None. Asserts the exit codes and that known failures are announced.
+        None. Asserts the exit codes and the requested addresses.
 
     Examples:
-        A site listed as known down is skipped rather than failing the run.
+        The slide deck is checked at one of its lectures.
     """
     sites_path = tmp_path / "sites.json"
     sites_path.write_text('["cpi", "sva-dvc-3342a-slide-deck"]', encoding="utf-8")
+    requested: list[str] = []
 
-    assert main(SiteChecker(fetch=_healthy), sites_path) == 0
-    assert "known to be down" in capsys.readouterr().err
+    def record(url: str) -> Reply:
+        """Note the address, then answer as a working site does.
+
+        Args:
+            url: Requested address.
+
+        Returns:
+            The reply from a working site.
+
+        Examples:
+            record("https://palewi.re/docs/cpi/") returns status 200.
+        """
+        requested.append(url)
+        return _healthy(url)
+
+    assert main(SiteChecker(fetch=record), sites_path) == 0
+    assert "https://palewi.re/docs/sva-dvc-3342a-slide-deck/lectures/social-science-in-a-hurry/" in requested
     assert main(SiteChecker(fetch=lambda url: Reply(0), attempts=1), sites_path) == 1

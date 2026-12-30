@@ -19,8 +19,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 SITES_PATH = Path(__file__).resolve().parents[1] / "workers/reverse-proxy/sites.json"
 BASE_URL = "https://palewi.re"
 
-# Sites that were already down when the check was added. Remove each once fixed.
-KNOWN_DOWN = frozenset({"sva-dvc-3342a-slide-deck"})
+# Sites with no home page, and the page to check in its place.
+CHECK_PAGES = {"sva-dvc-3342a-slide-deck": "sva-dvc-3342a-slide-deck/lectures/social-science-in-a-hurry"}
 
 
 @dataclass(frozen=True)
@@ -187,13 +187,11 @@ def main(checker: SiteChecker | None = None, sites_path: Path = SITES_PATH) -> i
     """
     checker = checker or SiteChecker()
     sites = json.loads(sites_path.read_text(encoding="utf-8"))
-    for site in sorted(KNOWN_DOWN.intersection(sites)):
-        print(f"Skipped /docs/{site}/, which is known to be down.", file=sys.stderr)
-    checked = [site for site in sites if site not in KNOWN_DOWN]
-    problems = checker.problems(checked)
+    pages = [CHECK_PAGES.get(site, site) for site in sites]
+    problems = checker.problems(pages)
     for problem in problems:
         print(problem, file=sys.stderr)
-    print(f"{len(checked) - len(problems)} of {len(checked)} documentation sites passed.")
+    print(f"{len(pages) - len(problems)} of {len(pages)} documentation sites passed.")
     return 1 if problems else 0
 
 
