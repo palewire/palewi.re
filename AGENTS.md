@@ -64,8 +64,8 @@ Worker changes also require `make worker-test`, `make worker-validate`,
 `make legacy-worker-test`, `make legacy-worker-validate`,
 `make reverse-proxy-worker-test`, and `make reverse-proxy-worker-validate`.
 The `reverse-proxy` Worker (the `/docs/*` sites) is deployed by CI. Its master
-list of sites is `workers/reverse-proxy/sites.json`; add new documentation sites
-there. Production
+list of sites is `workers/reverse-proxy/sites.json`. To add a documentation site,
+load the `add-docs-site` skill (`.github/skills/add-docs-site/SKILL.md`). Production
 configs keep workers.dev and preview URLs disabled; the named
 `startup-canary` and `same-zone-canary` modes explicitly enable preview
 URLs for guarded, route-free checks. The `reverse-proxy` Worker is the exception: it keeps both
