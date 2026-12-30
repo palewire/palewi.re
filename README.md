@@ -303,7 +303,8 @@ from the historical export; do not edit it for new posts.
 Merges to `main` run the `deploy-static-site` CI job after Lint and Test pass.
 It verifies a same-zone redirect canary, builds Django's static output in
 `dist/`, deploys `workers/static-site`, attaches the generated
-`workers/legacy-redirects` route plan, and verifies production. The static
+`workers/legacy-redirects` route plan, and verifies production. It then deploys
+`workers/reverse-proxy` and checks every documentation site. The static
 Worker serves `palewi.re` and `www.palewi.re`. Django is a build-time
 publishing system; it does not serve the public site.
 
@@ -353,14 +354,19 @@ testing, validation, and guarded deployment commands.
 removes `/docs` from the start of the path, adds it back to redirects from the
 bucket and allows cross-origin requests.
 
-CI tests this Worker but does not deploy it. `cloudflare.config.ts` lists its
-routes, one for each documentation site. Add a new site's route there; one added
-only in the Cloudflare dashboard may be lost on the next deploy.
+`workers/reverse-proxy/sites.json` is the master list of documentation sites.
+Each name gets the route `palewi.re/docs/<name>*`. To add a site, add its name
+there, in alphabetical order, and merge; a route added only in the Cloudflare
+dashboard may be lost on the next deploy. A test fails if `docs.yaml` links to a
+`palewi.re/docs/` site that is not listed.
+
+Merges to `main` deploy the Worker and then request every listed site. The daily
+smoke test repeats that check.
 
 ```bash
 make reverse-proxy-worker-test
 make reverse-proxy-worker-validate
-CONFIRM_REVERSE_PROXY_WORKER_DEPLOY=1 make reverse-proxy-worker-deploy
+make reverse-proxy-worker-verify
 ```
 
 ### Mastodon discovery Worker

@@ -63,12 +63,13 @@ plan. Generated `.cloudflare/` build output and types must stay untracked.
 Worker changes also require `make worker-test`, `make worker-validate`,
 `make legacy-worker-test`, `make legacy-worker-validate`,
 `make reverse-proxy-worker-test`, and `make reverse-proxy-worker-validate`.
-The `reverse-proxy` Worker (the `/docs/*` sites) is deployed by hand with
-`make reverse-proxy-worker-deploy`, not by CI. Its routes are listed in its
-`cloudflare.config.ts`; add new documentation sites there. Production
+The `reverse-proxy` Worker (the `/docs/*` sites) is deployed by CI. Its master
+list of sites is `workers/reverse-proxy/sites.json`; add new documentation sites
+there. Production
 configs keep workers.dev and preview URLs disabled; the named
 `startup-canary` and `same-zone-canary` modes explicitly enable preview
-URLs for guarded, route-free checks.
+URLs for guarded, route-free checks. The `reverse-proxy` Worker is the exception: it keeps both
+enabled, as they were before it joined this repository.
 
 Keep changes focused. Add or update tests when behavior changes. Do not commit
 secrets, generated files, or `.goals/` agent state.

@@ -168,3 +168,9 @@ jobs:
           scripts/verify-worker-endpoints.sh
           scripts/verify-legacy-redirects.sh
           scripts/verify-legacy-domains.sh
+
+      - name: Deploy documentation proxy
+        run: CONFIRM_REVERSE_PROXY_WORKER_DEPLOY=1 make reverse-proxy-worker-deploy
+
+      - name: Verify documentation sites
+        run: make reverse-proxy-worker-verify

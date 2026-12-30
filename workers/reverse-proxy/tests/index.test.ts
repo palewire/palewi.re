@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import worker, { handleRewrite, type FetchImplementation } from "../src/index";
 import config, { productionRoutes } from "../cloudflare.config";
+import sites from "../sites.json" with { type: "json" };
 
 const ORIGIN = "http://palewire-docs.s3-website-us-east-1.amazonaws.com";
 
@@ -66,14 +67,14 @@ describe("docs reverse proxy Worker", () => {
     expect(await response.text()).toBe("Error: no connection");
   });
 
-  it("declares every live route and the live URL settings in production", () => {
+  it("routes every listed site and the live URL settings in production", () => {
     const production = config({ mode: "production", isPreview: false }).worker;
 
     expect(production.name).toBe("reverse-proxy");
     expect(production.workersDev).toBe(true);
     expect(production.previewUrls).toBe(true);
-    expect(new Set(productionRoutes).size).toBe(47);
-    expect(productionRoutes.every((route) => /^palewi\.re\/docs\/[a-z0-9-]+\/?\*$/.test(route))).toBe(true);
+    expect(productionRoutes).toEqual(sites.map((site) => `palewi.re/docs/${site}*`));
+    expect(productionRoutes).toContain("palewi.re/docs/data-journalism-courses*");
     expect(production).toHaveProperty(
       "triggers",
       productionRoutes.map((pattern) => ({ type: "fetch", pattern, zone: "palewi.re" })),

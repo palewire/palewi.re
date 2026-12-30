@@ -52,3 +52,6 @@ jobs:
           scripts/verify-worker-endpoints.sh
           scripts/verify-legacy-redirects.sh
           scripts/verify-legacy-domains.sh
+
+      - name: Verify documentation sites
+        run: make reverse-proxy-worker-verify

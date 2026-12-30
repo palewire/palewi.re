@@ -26,7 +26,7 @@ TALK_ASSET_DIR := talks
 ACCESSIBILITY_DIR := tools/accessibility
 
 .PHONY: accessibility-dependencies
-.PHONY: help bootstrap ci-bootstrap check-tools worker-dependencies check-cf cloudflare-check install hooks dotenv bake check-built-site serve new-post a11y check test lint typecheck suppression-check django-check fmt archive-clips check-clip-archives preservation-inventory preservation-review media-archive-inventory media-archive-backup media-archive-verify media-archive-r2-sync media-archive-r2-verify media-archive-r2-recover static-worker-test static-worker-validate static-worker-preview-deploy static-worker-deploy static-worker-verify worker-test worker-validate worker-canary-deploy worker-verify-canary worker-delete-canary worker-same-zone-canary-deploy worker-attach-same-zone-canary worker-route-plan worker-attach-routes worker-verify-production worker-detach-routes worker-delete reverse-proxy-worker-test reverse-proxy-worker-validate reverse-proxy-worker-deploy legacy-worker-test legacy-worker-validate legacy-worker-canary-deploy legacy-worker-delete legacy-worker-same-zone-canary-deploy legacy-worker-attach-same-zone-canary legacy-worker-verify-same-zone-canary legacy-worker-delete-same-zone-canary legacy-worker-route-plan legacy-worker-attach-routes legacy-worker-verify-production legacy-worker-detach-routes legacy-worker-delete
+.PHONY: help bootstrap ci-bootstrap check-tools worker-dependencies check-cf cloudflare-check install hooks dotenv bake check-built-site serve new-post a11y check test lint typecheck suppression-check django-check fmt archive-clips check-clip-archives preservation-inventory preservation-review media-archive-inventory media-archive-backup media-archive-verify media-archive-r2-sync media-archive-r2-verify media-archive-r2-recover static-worker-test static-worker-validate static-worker-preview-deploy static-worker-deploy static-worker-verify worker-test worker-validate worker-canary-deploy worker-verify-canary worker-delete-canary worker-same-zone-canary-deploy worker-attach-same-zone-canary worker-route-plan worker-attach-routes worker-verify-production worker-detach-routes worker-delete reverse-proxy-worker-test reverse-proxy-worker-validate reverse-proxy-worker-deploy reverse-proxy-worker-verify legacy-worker-test legacy-worker-validate legacy-worker-canary-deploy legacy-worker-delete legacy-worker-same-zone-canary-deploy legacy-worker-attach-same-zone-canary legacy-worker-verify-same-zone-canary legacy-worker-delete-same-zone-canary legacy-worker-route-plan legacy-worker-attach-routes legacy-worker-verify-production legacy-worker-detach-routes legacy-worker-delete
 
 
 .PHONY: preservation-inventory report-built-site-quality
@@ -107,6 +107,7 @@ help:
 	@echo "  reverse-proxy-worker-test  Install locked docs proxy Worker dependencies and run Worker tests"
 	@echo "  reverse-proxy-worker-validate  Type-check, startup-check, and dry-run the docs proxy Worker"
 	@echo "  reverse-proxy-worker-deploy  Deploy the docs proxy Worker and its routes after confirmation"
+	@echo "  reverse-proxy-worker-verify  Check that every documentation site is up"
 	@echo "  legacy-worker-test  Install locked redirect Worker dependencies and run Worker tests"
 	@echo "  legacy-worker-validate  Type-check, startup-check, and dry-run the redirect Worker"
 	@echo "  legacy-worker-canary-deploy  Deploy a route-free redirect Worker canary after confirmation"
@@ -358,6 +359,9 @@ reverse-proxy-worker-deploy:
 	@test "$$CONFIRM_REVERSE_PROXY_WORKER_DEPLOY" = "1" || { echo "Set CONFIRM_REVERSE_PROXY_WORKER_DEPLOY=1 after make reverse-proxy-worker-validate passes and the route list matches Cloudflare." >&2; exit 1; }
 	npm --prefix "$(REVERSE_PROXY_WORKER_DIR)" ci --ignore-scripts --no-audit --no-fund
 	cd "$(REVERSE_PROXY_WORKER_DIR)" && $(call run-cf,deploy --mode production --no-provision)
+
+reverse-proxy-worker-verify:
+	@"$$(command -v uv)" run python -m scripts.verify_docs_sites
 
 legacy-worker-test:
 	npm --prefix "$(LEGACY_WORKER_DIR)" ci --ignore-scripts --no-audit --no-fund

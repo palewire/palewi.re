@@ -6,6 +6,7 @@
     "lib": ["ES2023", "ESNext.Disposable"],
     "strict": true,
     "noEmit": true,
+    "resolveJsonModule": true,
     "types": ["node", "vitest/globals"],
     "skipLibCheck": true
   },
