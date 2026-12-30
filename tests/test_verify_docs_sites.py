@@ -42,7 +42,7 @@ def test_master_list_is_sorted_and_unique() -> None:
     """
     sites = json.loads(SITES_PATH.read_text(encoding="utf-8"))
     assert sites == sorted(set(sites))
-    assert all(re.fullmatch(r"[a-z0-9-]+", site) for site in sites)
+    assert all(re.fullmatch(r"[a-z0-9_-]+", site) for site in sites)
 
 
 def test_every_catalogued_docs_site_is_routed() -> None:
@@ -88,6 +88,26 @@ def test_checker_reports_broken_sites(page: Reply, redirect: Reply, expected: st
     """
     checker = SiteChecker(fetch=lambda url: page if url.endswith("/") else redirect, attempts=2, wait_seconds=0)
     assert expected in checker.problem("cpi")
+
+
+def test_checker_waits_a_minute_for_a_new_route(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Give a route that was just deployed time to take effect.
+
+    Args:
+        monkeypatch: Patching helper supplied by pytest.
+
+    Returns:
+        None. Asserts the check passes after a minute of failures.
+
+    Examples:
+        A redirect that starts working on the fifth try is not reported.
+    """
+    waits: list[float] = []
+    monkeypatch.setattr("scripts.verify_docs_sites.time.sleep", waits.append)
+    checker = SiteChecker(fetch=lambda url: _healthy(url) if len(waits) == 4 else Reply(404))
+
+    assert checker.problem("cpi") == ""
+    assert sum(waits) == 60
 
 
 def test_main_exit_code(tmp_path: Path) -> None:

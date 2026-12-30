@@ -107,8 +107,8 @@ class SiteChecker:
 
     base_url: str = BASE_URL
     fetch: Callable[[str], Reply] = fetch
-    attempts: int = 3
-    wait_seconds: float = 5
+    attempts: int = 5
+    wait_seconds: float = 15
 
     def _check_once(self, site: str) -> str:
         """Check one site's home page and its trailing-slash redirect.
