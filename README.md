@@ -331,7 +331,7 @@ the token as your Cloudflare account allows. `cf auth whoami` does not need
 `CLOUDFLARE_ACCOUNT_ID`, so do not add that secret or variable yet.
 
 The cloud-agent setup and local bootstrap install the same locked Worker
-dependencies. All three Workers use project-local `cf` 1.0.0-beta.26,
+dependencies. All four Workers use project-local `cf` 1.0.0-beta.26,
 Vite 8.3.5, and `@cloudflare/vite-plugin` 2.0.0-beta.v.8; no global CLI install
 or Wrangler runtime dependency is needed. Use `npm exec -- cf` for Worker
 commands. This repository does not configure or deploy Cloudflare DNS, zones,
@@ -345,6 +345,23 @@ builds. `cloudflare.config.ts` owns its production and route-free preview modes;
 R2 media, Worker-first asset handling, and the four domain routes are
 preserved. See [the package guide](workers/static-site/README.md) for local
 testing, validation, and guarded deployment commands.
+
+### Documentation reverse proxy Worker
+
+`workers/reverse-proxy/` holds the `reverse-proxy` Worker, which serves every
+`palewi.re/docs/*` project site from the `palewire-docs` S3 website bucket. It
+removes `/docs` from the start of the path, adds it back to redirects from the
+bucket and allows cross-origin requests.
+
+This copy is not deployed by CI or by any Make target. Its config has no routes
+yet: the live Worker has several on `palewi.re`, and deploying an incomplete
+list could remove some. Copy the full list from the Cloudflare dashboard into
+`cloudflare.config.ts` before adding a deploy target.
+
+```bash
+make reverse-proxy-worker-test
+make reverse-proxy-worker-validate
+```
 
 ### Mastodon discovery Worker
 
@@ -370,7 +387,7 @@ uses a terminal `*` for each route to serve WebFinger requests with
 `404` for a suffix such as `webfinger-extra`; the wildcard cannot reach the
 upstream unless that path check succeeds.
 
-All three Workers require Node.js 24.22 or later in the Node 24 series and pin
+All four Workers require Node.js 24.22 or later in the Node 24 series and pin
 `cf` 1.0.0-beta.26, Vite 8.3.5, and `@cloudflare/vite-plugin`
 2.0.0-beta.v.8. The `cf` CLI and Vite plugin are beta releases. Run the
 project-local CLI with `npm exec -- cf` from a Worker directory. Authenticate

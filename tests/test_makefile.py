@@ -212,6 +212,7 @@ def test_bootstrap_installs_locked_dependencies_without_global_wrangler(tmp_path
         tmp_path / "mastodon worker",
         tmp_path / "legacy worker",
         tmp_path / "static worker",
+        tmp_path / "reverse proxy worker",
     ]
     env_file = tmp_path / "local environment.env"
     env_file.touch()
@@ -223,6 +224,7 @@ def test_bootstrap_installs_locked_dependencies_without_global_wrangler(tmp_path
             "WORKER_DIR": str(worker_directories[0]),
             "LEGACY_WORKER_DIR": str(worker_directories[1]),
             "STATIC_WORKER_DIR": str(worker_directories[2]),
+            "REVERSE_PROXY_WORKER_DIR": str(worker_directories[3]),
             "LOCAL_ENV_FILE": str(env_file),
             "HOMEBREW_BIN": "",
         },

@@ -49,7 +49,7 @@ creating a GitHub release. Releases use semantic versions, point to the
 deployed `main` commit, and are published only after the production smoke test
 passes.
 
-All three Workers use project-local `cf` 1.0.0-beta.26, Vite 8.3.5, and
+All four Workers use project-local `cf` 1.0.0-beta.26, Vite 8.3.5, and
 `@cloudflare/vite-plugin` 2.0.0-beta.v.8, and require Node.js 24.22 or later in
 the Node 24 series. Their settings and explicit route attachment modes live in
 `cloudflare.config.ts`; production has no public preview URLs, and only the
@@ -61,7 +61,10 @@ redirect validator; keep that validator as the source of the deployed route
 plan. Generated `.cloudflare/` build output and types must stay untracked.
 
 Worker changes also require `make worker-test`, `make worker-validate`,
-`make legacy-worker-test`, and `make legacy-worker-validate`. Production
+`make legacy-worker-test`, `make legacy-worker-validate`,
+`make reverse-proxy-worker-test`, and `make reverse-proxy-worker-validate`.
+The `reverse-proxy` Worker (the `/docs/*` sites) is deployed by hand and its
+config has no routes yet, so do not deploy it from this repository. Production
 configs keep workers.dev and preview URLs disabled; the named
 `startup-canary` and `same-zone-canary` modes explicitly enable preview
 URLs for guarded, route-free checks.

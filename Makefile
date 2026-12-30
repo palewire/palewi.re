@@ -21,11 +21,12 @@ WORKER_CANARY_NAME := palewire-mastodon-well-known-proxy-canary
 LEGACY_WORKER_DIR := workers/legacy-redirects
 LEGACY_WORKER_CANARY_NAME := palewire-legacy-redirects-canary
 STATIC_WORKER_DIR := workers/static-site
+REVERSE_PROXY_WORKER_DIR := workers/reverse-proxy
 TALK_ASSET_DIR := talks
 ACCESSIBILITY_DIR := tools/accessibility
 
 .PHONY: accessibility-dependencies
-.PHONY: help bootstrap ci-bootstrap check-tools worker-dependencies check-cf cloudflare-check install hooks dotenv bake check-built-site serve new-post a11y check test lint typecheck suppression-check django-check fmt archive-clips check-clip-archives preservation-inventory preservation-review media-archive-inventory media-archive-backup media-archive-verify media-archive-r2-sync media-archive-r2-verify media-archive-r2-recover static-worker-test static-worker-validate static-worker-preview-deploy static-worker-deploy static-worker-verify worker-test worker-validate worker-canary-deploy worker-verify-canary worker-delete-canary worker-same-zone-canary-deploy worker-attach-same-zone-canary worker-route-plan worker-attach-routes worker-verify-production worker-detach-routes worker-delete legacy-worker-test legacy-worker-validate legacy-worker-canary-deploy legacy-worker-delete legacy-worker-same-zone-canary-deploy legacy-worker-attach-same-zone-canary legacy-worker-verify-same-zone-canary legacy-worker-delete-same-zone-canary legacy-worker-route-plan legacy-worker-attach-routes legacy-worker-verify-production legacy-worker-detach-routes legacy-worker-delete
+.PHONY: help bootstrap ci-bootstrap check-tools worker-dependencies check-cf cloudflare-check install hooks dotenv bake check-built-site serve new-post a11y check test lint typecheck suppression-check django-check fmt archive-clips check-clip-archives preservation-inventory preservation-review media-archive-inventory media-archive-backup media-archive-verify media-archive-r2-sync media-archive-r2-verify media-archive-r2-recover static-worker-test static-worker-validate static-worker-preview-deploy static-worker-deploy static-worker-verify worker-test worker-validate worker-canary-deploy worker-verify-canary worker-delete-canary worker-same-zone-canary-deploy worker-attach-same-zone-canary worker-route-plan worker-attach-routes worker-verify-production worker-detach-routes worker-delete reverse-proxy-worker-test reverse-proxy-worker-validate legacy-worker-test legacy-worker-validate legacy-worker-canary-deploy legacy-worker-delete legacy-worker-same-zone-canary-deploy legacy-worker-attach-same-zone-canary legacy-worker-verify-same-zone-canary legacy-worker-delete-same-zone-canary legacy-worker-route-plan legacy-worker-attach-routes legacy-worker-verify-production legacy-worker-detach-routes legacy-worker-delete
 
 
 .PHONY: preservation-inventory report-built-site-quality
@@ -103,6 +104,8 @@ help:
 	@echo "  worker-verify-production  Confirm production served all Worker endpoints"
 	@echo "  worker-detach-routes  Delete the Worker to detach its routes after explicit confirmation"
 	@echo "  worker-delete  Delete the Worker and any attached routes after explicit confirmation"
+	@echo "  reverse-proxy-worker-test  Install locked docs proxy Worker dependencies and run Worker tests"
+	@echo "  reverse-proxy-worker-validate  Type-check, startup-check, and dry-run the docs proxy Worker"
 	@echo "  legacy-worker-test  Install locked redirect Worker dependencies and run Worker tests"
 	@echo "  legacy-worker-validate  Type-check, startup-check, and dry-run the redirect Worker"
 	@echo "  legacy-worker-canary-deploy  Deploy a route-free redirect Worker canary after confirmation"
@@ -128,7 +131,7 @@ check-tools:
 	@node -e 'const [major, minor] = process.versions.node.split(".").map(Number); if (major !== 24 || minor < 22) { console.error("Node.js 24.22 or later in the Node 24 series is required."); process.exit(1); }'
 
 worker-dependencies:
-	@for directory in "$(WORKER_DIR)" "$(LEGACY_WORKER_DIR)" "$(STATIC_WORKER_DIR)"; do \
+	@for directory in "$(WORKER_DIR)" "$(LEGACY_WORKER_DIR)" "$(STATIC_WORKER_DIR)" "$(REVERSE_PROXY_WORKER_DIR)"; do \
 		npm --prefix "$$directory" ci --ignore-scripts --no-audit --no-fund || exit $$?; \
 	done
 
@@ -341,6 +344,14 @@ worker-delete:
 	@test "$$CONFIRM_WORKER_DELETE" = "1" || { echo "Set CONFIRM_WORKER_DELETE=1 to delete the Worker and any attached routes." >&2; exit 1; }
 	npm --prefix "$(WORKER_DIR)" ci --ignore-scripts --no-audit --no-fund
 	cd "$(WORKER_DIR)" && $(call run-cf,workers delete palewire-mastodon-well-known-proxy --force)
+
+reverse-proxy-worker-test:
+	npm --prefix "$(REVERSE_PROXY_WORKER_DIR)" ci --ignore-scripts --no-audit --no-fund
+	npm --prefix "$(REVERSE_PROXY_WORKER_DIR)" run test
+
+reverse-proxy-worker-validate:
+	npm --prefix "$(REVERSE_PROXY_WORKER_DIR)" ci --ignore-scripts --no-audit --no-fund
+	npm --prefix "$(REVERSE_PROXY_WORKER_DIR)" run validate
 
 legacy-worker-test:
 	npm --prefix "$(LEGACY_WORKER_DIR)" ci --ignore-scripts --no-audit --no-fund
