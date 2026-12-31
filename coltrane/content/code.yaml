@@ -291,6 +291,10 @@ code:
   url: https://github.com/palewire/datawrapper-mcp
   description: A Model Context Protocol server for creating Datawrapper charts with AI assistants
   type: javascript
+- title: datawrapper-openclaw
+  url: https://github.com/palewire/datawrapper-openclaw
+  description: Make and edit Datawrapper charts from OpenClaw, through Datawrapper's own MCP server. Unofficial.
+  type: javascript
 - title: deadspin-scraper
   url: https://github.com/datadesk/deadspin-scraper
   description: Scrape posts from Deadspin
