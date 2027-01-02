@@ -1535,8 +1535,8 @@ ul.bullets li {
   overflow-wrap: anywhere;
 }
 
-.code-table td:nth-child(n + 3) {
-  width: 17%;
+.code-table td:nth-child(3) {
+  width: 20%;
   color: var(--color-link);
 }
 

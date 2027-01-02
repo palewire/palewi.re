@@ -7,23 +7,20 @@
         <p class="description">{{ page_description }}</p>
         <form class="code-filter" role="search" aria-label="Filter code projects" hidden>
             <input type="search" name="q" placeholder="Search" aria-label="Search" autocomplete="off">
-            <select name="kind" aria-label="Kind"><option value="">All kinds</option></select>
-            <select name="topic" aria-label="Topic"><option value="">All topics</option></select>
-            <select name="language" aria-label="Language"><option value="">All languages</option></select>
+            <select name="type" aria-label="Type"><option value="">All types</option></select>
             <button type="submit" class="visually-hidden">Search</button>
             <p class="code-filter-count" aria-live="polite"></p>
         </form>
         <table class="code-table">
             <thead>
-                <tr><th scope="col">Project</th><th scope="col">Description</th><th scope="col">Kind</th><th scope="col">Topic</th></tr>
+                <tr><th scope="col">Project</th><th scope="col">Description</th><th scope="col">Type</th></tr>
             </thead>
             <tbody>
                 {% for object in object_list %}
-                <tr class="code-project" data-kind="{{ object.kind }}" data-topic="{{ object.topic }}" data-language="{{ object.language }}">
+                <tr class="code-project" data-type="{{ object.type }}">
                     <td><a href="{{ object.url }}">{{ object.title }}</a></td>
                     <td>{{ object.description }}</td>
-                    <td>{{ object.kind }}</td>
-                    <td>{{ object.topic }}</td>
+                    <td>{{ object.type }}</td>
                 </tr>
                 {% endfor %}
             </tbody>

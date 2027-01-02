@@ -3,7 +3,7 @@
   const form = document.querySelector(".code-filter");
   if (!form) return;
   const items = [...document.querySelectorAll(".code-project")];
-  const names = ["kind", "topic", "language"];
+  const names = ["type"];
 
   for (const name of names) {
     const values = [...new Set(items.map((item) => item.dataset[name]).filter(Boolean))].sort();

@@ -96,47 +96,15 @@ APP_TYPE_LABELS = {
     "personal": "Personal websites",
     "bot": "Social media bots",
 }
-# Order here is the order of the sections on /code/ and in the profile README.
-CODE_KINDS = (
-    "Websites",
-    "Bots",
-    "Lessons",
-    "OpenClaw plugins",
-    "Python libraries",
-    "Django apps",
-    "Data downloaders",
-    "API clients",
-    "GitHub Actions",
-    "Developer tools",
-    "Templates",
-    "Examples",
-    "Observable notebooks",
+# Order here is the order of the sections in the profile README.
+CODE_TYPES = (
+    "Apps and bots",
+    "Libraries and tools",
+    "Lessons and examples",
     "Analyses",
-    "Data and scrapers",
+    "Data",
     "Other",
 )
-CODE_TOPICS = frozenset(
-    {
-        "AI tools",
-        "Arts and culture",
-        "Campaign finance and lobbying",
-        "Census and demographics",
-        "Climate, weather and disasters",
-        "Data visualization",
-        "Economy and business",
-        "Elections",
-        "Government and public records",
-        "Maps and geography",
-        "News and archiving",
-        "Public safety and health",
-        "Space and radio",
-        "Sports",
-        "Teaching and journalism",
-        "Transportation",
-        "Web and developer tools",
-    }
-)
-CODE_LANGUAGES = frozenset({"", "JavaScript", "Python"})
 DOC_TYPES = frozenset({"lesson-plan", "software"})
 LOS_ANGELES = ZoneInfo("America/Los_Angeles")
 POST_FRONT_MATTER_FIELDS = frozenset({"title", "slug", "published_at", "repr_image", "wordpress_id"})
@@ -171,11 +139,9 @@ class AppCategory:
 @dataclass(frozen=True)
 class CodeProject:
     title: str
-    kind: str
-    topic: str
+    type: str
     url: str
     description: str = ""
-    language: str = ""
 
 
 @dataclass(frozen=True)
@@ -188,7 +154,7 @@ class CodeCategory:
         """Build the section anchor.
 
         Returns:
-            The title in lowercase with hyphens. Example: "Data and scrapers" becomes "data-and-scrapers".
+            The title in lowercase with hyphens. Example: "Apps and bots" becomes "apps-and-bots".
         """
         return self.title.lower().replace(" ", "-")
 
@@ -681,41 +647,35 @@ def load_code(path: Path | None = None) -> list[CodeProject]:
         if title_key in seen_titles:
             raise ContentError(f"{label}: duplicate code project title '{title}'")
         seen_titles.add(title_key)
-        kind = _require_str(record, "kind", label)
-        if kind not in CODE_KINDS:
-            raise ContentError(f"{label}: code project '{title}' kind '{kind}' must be one of {list(CODE_KINDS)}")
-        topic = _require_str(record, "topic", label)
-        if topic not in CODE_TOPICS:
-            raise ContentError(f"{label}: code project '{title}' topic '{topic}' must be one of {sorted(CODE_TOPICS)}")
-        language = _optional_str(record, "language", label) or ""
-        if language not in CODE_LANGUAGES:
-            raise ContentError(f"{label}: code project '{title}' language '{language}' must be Python or JavaScript")
+        project_type = _require_str(record, "type", label)
+        if project_type not in CODE_TYPES:
+            raise ContentError(
+                f"{label}: code project '{title}' type '{project_type}' must be one of {list(CODE_TYPES)}"
+            )
         url = _require_http_url(record, "url", label)
         if url in seen_urls:
             raise ContentError(f"{label}: duplicate code project URL '{url}'")
         seen_urls.add(url)
         description = _optional_str(record, "description", label)
-        projects.append(
-            CodeProject(title=title, kind=kind, topic=topic, language=language, url=url, description=description)
-        )
+        projects.append(CodeProject(title=title, type=project_type, url=url, description=description))
     projects.sort(key=lambda project: project.title.casefold())
     return projects
 
 
 def group_code(projects: Sequence[CodeProject]) -> list[CodeCategory]:
-    """Group code projects by kind.
+    """Group code projects by type.
 
     Args:
         projects: The projects to group.
 
     Returns:
-        One category per kind that has projects, in CODE_KINDS order.
-        Example: group_code(load_code())[0].title returns "Websites".
+        One category per type that has projects, in CODE_TYPES order.
+        Example: group_code(load_code())[0].title returns "Apps and bots".
     """
     return [
-        CodeCategory(title=kind, object_list=matching_projects)
-        for kind in CODE_KINDS
-        if (matching_projects := [project for project in projects if project.kind == kind])
+        CodeCategory(title=project_type, object_list=matching_projects)
+        for project_type in CODE_TYPES
+        if (matching_projects := [project for project in projects if project.type == project_type])
     ]
 
 
