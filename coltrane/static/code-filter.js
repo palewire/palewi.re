@@ -3,12 +3,10 @@
   const form = document.querySelector(".code-filter");
   if (!form) return;
   const items = [...document.querySelectorAll(".code-project")];
-  const sections = [...document.querySelectorAll(".code-category")];
   const names = ["kind", "topic", "language"];
 
   for (const name of names) {
-    let values = [...new Set(items.map((item) => item.dataset[name]).filter(Boolean))];
-    if (name !== "kind") values = values.sort();
+    const values = [...new Set(items.map((item) => item.dataset[name]).filter(Boolean))].sort();
     for (const value of values) form.elements[name].add(new Option(value, value));
   }
 
@@ -23,7 +21,6 @@
       item.hidden = !match;
       if (match) shown += 1;
     }
-    for (const section of sections) section.hidden = !section.querySelector(".code-project:not([hidden])");
     form.querySelector(".code-filter-count").textContent = `Showing ${shown} of ${items.length} projects`;
   };
 

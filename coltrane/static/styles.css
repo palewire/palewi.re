@@ -1531,26 +1531,16 @@ ul.bullets li {
 }
 
 .code-table td:first-child {
-  width: 28%;
+  width: 24%;
   overflow-wrap: anywhere;
 }
 
-.code-table td:last-child {
-  width: 22%;
+.code-table td:nth-child(n + 3) {
+  width: 17%;
   color: var(--color-link);
 }
 
-.code-table .code-kind th {
-  padding-top: 1.4em;
-}
-
-.code-table .code-kind h2 {
-  font-size: 1.3em;
-  font-weight: var(--font-weight-bold);
-}
-
 .code-filter[hidden],
-.code-category[hidden],
 .code-project[hidden] {
   display: none;
 }
@@ -1579,7 +1569,6 @@ ul.bullets li {
     border: 0;
   }
 
-  .code-table .code-category[hidden],
   .code-table .code-project[hidden] {
     display: none;
   }

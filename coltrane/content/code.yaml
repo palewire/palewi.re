@@ -22,6 +22,11 @@ code:
   description: The official logos of the U.S. Air Force's 557th Weather Wing units, obtained via a Freedom of Information Act request.
   kind: Data and scrapers
   topic: Space and radio
+- title: actions
+  url: https://github.com/marketplace/actions/upload-files-to-an-archive-org-item
+  description: Upload files to an archive.org item.
+  kind: Other
+  topic: Web and developer tools
 - title: air-quality-index
   url: https://github.com/datadesk/air-quality-index
   description: Download air quality index data from AirNow.
@@ -87,12 +92,6 @@ code:
   kind: Data and scrapers
   topic: Government and public records
   language: Python
-- title: appengine-template
-  url: https://github.com/datadesk/latimes-appengine-template
-  description: Bootstrap a Google App Engine project with Django and other goodies.
-  kind: Templates
-  topic: Web and developer tools
-  language: Python
 - title: archiveis
   url: https://github.com/palewire/archiveis
   description: A simple Python wrapper for the archive.is capturing service.
@@ -117,12 +116,6 @@ code:
   kind: Observable notebooks
   topic: Sports
   language: JavaScript
-- title: biglocalnews/local-election-results-etl
-  url: https://github.com/biglocalnews/local-election-results-etl
-  description: Extract, transform and load election results posted online by local U.S. election officials.
-  kind: Data and scrapers
-  topic: Elections
-  language: Python
 - title: bln-python-client
   url: https://github.com/biglocalnews/bln-python-client
   description: Python client for the biglocalnews.org API.
@@ -140,12 +133,6 @@ code:
   description: An API that serves up local GIS data.
   kind: Websites
   topic: Maps and geography
-- title: calculate
-  url: https://github.com/datadesk/latimes-calculate
-  description: Some simple math we use to do journalism.
-  kind: Packages
-  topic: Teaching and journalism
-  language: Python
 - title: calfire-wildfires
   url: https://github.com/datadesk/calfire-wildfires
   description: Download wildfires data from CalFire.
@@ -239,7 +226,7 @@ code:
   description: The online home of the California Civic Data Coalition.
   kind: Websites
   topic: Campaign finance and lobbying
-- title: campaign_finance
+- title: campaign-finance
   url: https://github.com/palewire/campaign_finance
   description: A CalMatters dashboard for California campaign finance data.
   kind: Websites
@@ -378,16 +365,16 @@ code:
   description: 'The syllabus for "JOUR 73361: Coding the News," a course taught at the City University of New York''s Craig Newmark Graduate School of Journalism.'
   kind: Lessons
   topic: Teaching and journalism
+- title: cuny-jour-critique-wheel
+  url: https://github.com/palewire/cuny-jour-critique-wheel
+  description: An interactive tool for randomly managing classroom critiques.
+  kind: Websites
+  topic: Teaching and journalism
+  language: JavaScript
 - title: cuny-jour-static-site-template
   url: https://github.com/palewire/cuny-jour-static-site-template
   description: 'A simple SvelteKit starter template for "JOUR 73361: Coding the News," a course taught at the City University of New York''s Craig Newmark Graduate School of Journalism.'
   kind: Templates
-  topic: Teaching and journalism
-  language: JavaScript
-- title: Data Journalism Courses
-  url: https://github.com/palewire/data-journalism-survey-site
-  description: A searchable index of data journalism courses taught around the world.
-  kind: Websites
   topic: Teaching and journalism
   language: JavaScript
 - title: Data loader to generate PNG from canvas
@@ -395,6 +382,12 @@ code:
   description: An Observable Framework data loader that generates a PNG image from an HTML canvas.
   kind: Observable notebooks
   topic: Web and developer tools
+  language: JavaScript
+- title: data-journalism-survey-site
+  url: https://github.com/palewire/data-journalism-survey-site
+  description: A searchable index of data journalism courses taught around the world.
+  kind: Websites
+  topic: Teaching and journalism
   language: JavaScript
 - title: datasette
   url: https://github.com/palewire/datasette
@@ -834,6 +827,11 @@ code:
   kind: OpenClaw plugins
   topic: AI tools
   language: JavaScript
+- title: hackshackers-dec2010
+  url: https://github.com/palewire/hackshackers-dec2010
+  description: A GeoDjango app that maps unemployment, meant to demonstrate concepts from my talk.
+  kind: Examples
+  topic: Maps and geography
 - title: helicopter-accident-analysis
   url: https://github.com/datadesk/helicopter-accident-analysis
   description: A Los Angeles Times analysis of helicopter accident rates.
@@ -887,11 +885,6 @@ code:
   kind: Packages
   topic: Web and developer tools
   language: Python
-- title: internet-archive-upload
-  url: https://github.com/marketplace/actions/upload-files-to-an-archive-org-item
-  description: Upload files to an archive.org item.
-  kind: Other
-  topic: Web and developer tools
 - title: iowa-dorling
   url: https://observablehq.com/@palewire/dorling-cartogram-of-iowa-county-populations?collection=@palewire/maps
   description: An example of a Dorling cartogram mapping the population of Iowa's 99 counties.
@@ -988,11 +981,6 @@ code:
   description: A database of test scores for roughly 200 L.A. Unified magnet schools obtained by the Los Angeles Times.
   kind: Data and scrapers
   topic: Government and public records
-- title: la-metro-maps
-  url: https://github.com/datadesk/lametro-maps
-  description: Geospatial data from L.A. Metro's public transportation system.
-  kind: Data and scrapers
-  topic: Transportation
 - title: la-settlements-analysis
   url: https://github.com/datadesk/la-settlements-analysis
   description: A Los Angeles Times analysis of legal payouts by the city of Los Angeles.
@@ -1011,23 +999,70 @@ code:
   kind: Analyses
   topic: Economy and business
   language: Python
-- title: lametro-api
-  url: https://github.com/datadesk/python-lametro-api
-  description: A simple Python wrapper for the L.A. Metro’s API for bus stops, routes and vehicles.
-  kind: Packages
+- title: lametro-maps
+  url: https://github.com/datadesk/lametro-maps
+  description: Geospatial data from L.A. Metro's public transportation system.
+  kind: Data and scrapers
   topic: Transportation
-  language: JavaScript
 - title: lat-soundsystem
   url: https://github.com/datadesk/lat-soundsystem
   description: The voice of the Los Angeles Times Data Desk.
   kind: Other
   topic: Arts and culture
   language: JavaScript
+- title: latimes-appengine-template
+  url: https://github.com/datadesk/latimes-appengine-template
+  description: Bootstrap a Google App Engine project with Django and other goodies.
+  kind: Templates
+  topic: Web and developer tools
+  language: Python
+- title: latimes-calculate
+  url: https://github.com/datadesk/latimes-calculate
+  description: Some simple math we use to do journalism.
+  kind: Packages
+  topic: Teaching and journalism
+  language: Python
 - title: latimes-document-stacker
   url: https://github.com/datadesk/latimes-document-stacker
   description: Use DocumentCloud to publish PDFs for humans.
   kind: Websites
   topic: News and archiving
+  language: Python
+- title: latimes-mappingla-api
+  url: https://github.com/datadesk/latimes-mappingla-api
+  description: A Python wrapper for accessing the Mapping L.A. Boundaries API.
+  kind: Packages
+  topic: Maps and geography
+  language: Python
+- title: latimes-pluggablemaps-lametrorail
+  url: https://github.com/datadesk/latimes-pluggablemaps-lametrorail
+  description: A pluggable GeoDjango app mapping the Los Angeles Metro Rail system.
+  kind: Packages
+  topic: Maps and geography
+  language: Python
+- title: latimes-pluggablemaps-uscounties
+  url: https://github.com/datadesk/latimes-pluggablemaps-uscounties
+  description: A pluggable GeoDjango app with the boundaries of United States counties.
+  kind: Packages
+  topic: Maps and geography
+  language: Python
+- title: latimes-pluggablemaps-usstates
+  url: https://github.com/datadesk/latimes-pluggablemaps-usstates
+  description: A pluggable GeoDjango app with the boundaries of all states in the United States of America. Geography, loosely coupled.
+  kind: Packages
+  topic: Maps and geography
+  language: Python
+- title: latimes-qiklog
+  url: https://github.com/datadesk/latimes-qiklog
+  description: A simplified wrapper for Python's logging module.
+  kind: Packages
+  topic: Web and developer tools
+  language: Python
+- title: latimes-statestyle
+  url: https://github.com/datadesk/latimes-statestyle
+  description: A Python library that standardizes the names of U.S. states.
+  kind: Packages
+  topic: Maps and geography
   language: Python
 - title: latimes-table-stacker
   url: https://github.com/datadesk/latimes-table-stacker
@@ -1052,6 +1087,12 @@ code:
   kind: Observable notebooks
   topic: Maps and geography
   language: JavaScript
+- title: local-election-results-etl
+  url: https://github.com/biglocalnews/local-election-results-etl
+  description: Extract, transform and load election results posted online by local U.S. election officials.
+  kind: Data and scrapers
+  topic: Elections
+  language: Python
 - title: los-angeles-county-tsunami-hazard-areas
   url: https://github.com/datadesk/los-angeles-county-tsunami-hazard-areas
   description: California Geological Survey maps of flooding tsunamis could produce in Los Angeles County.
@@ -1062,12 +1103,6 @@ code:
   description: The Los Angeles Times' database of people killed by local police in Los Angeles County.
   kind: Data and scrapers
   topic: Public safety and health
-- title: mappingla
-  url: https://github.com/datadesk/latimes-mappingla-api
-  description: A Python wrapper for accessing the Mapping L.A. Boundaries API.
-  kind: Packages
-  topic: Maps and geography
-  language: Python
 - title: metar-weather-bot
   url: https://github.com/palewire/metar-weather-bot
   description: A Twitter bot that posts the latest METAR and EPA weather report for LAX airport.
@@ -1282,7 +1317,7 @@ code:
   kind: Websites
   topic: Arts and culture
   language: JavaScript
-- title: osm-quiet-la
+- title: osm-la-streets
   url: https://github.com/datadesk/osm-la-streets
   description: A street-centric base layer for overlaying point data about Southern California.
   kind: Other
@@ -1321,29 +1356,6 @@ code:
   description: Create an animated GIF from the PastPages news homepage archive.
   kind: Packages
   topic: News and archiving
-  language: Python
-- title: pluggablemaps
-  url: https://github.com/datadesk/latimes-pluggablemaps-usstates
-  description: A pluggable GeoDjango app with the boundaries of all states in the United States of America. Geography, loosely coupled.
-  kind: Packages
-  topic: Maps and geography
-  language: Python
-- title: pluggablemaps-hackshackers
-  url: https://github.com/palewire/hackshackers-dec2010
-  description: A GeoDjango app that maps unemployment, meant to demonstrate concepts from my talk.
-  kind: Examples
-  topic: Maps and geography
-- title: pluggablemaps-lametrorail
-  url: https://github.com/datadesk/latimes-pluggablemaps-lametrorail
-  description: A pluggable GeoDjango app mapping the Los Angeles Metro Rail system.
-  kind: Packages
-  topic: Maps and geography
-  language: Python
-- title: pluggablemaps-uscounties
-  url: https://github.com/datadesk/latimes-pluggablemaps-uscounties
-  description: A pluggable GeoDjango app with the boundaries of United States counties.
-  kind: Packages
-  topic: Maps and geography
   language: Python
 - title: population-exposure
   url: https://github.com/palewire/population-exposure
@@ -1393,6 +1405,12 @@ code:
   kind: Packages
   topic: Maps and geography
   language: Python
+- title: python-lametro-api
+  url: https://github.com/datadesk/python-lametro-api
+  description: A simple Python wrapper for the L.A. Metro’s API for bus stops, routes and vehicles.
+  kind: Packages
+  topic: Transportation
+  language: JavaScript
 - title: python-muckrock
   url: https://github.com/palewire/python-muckrock
   description: A simple Python wrapper for the MuckRock API.
@@ -1403,12 +1421,6 @@ code:
   url: https://github.com/palewire/python-open-source-template
   description: A template for open-source Python software repositories.
   kind: Templates
-  topic: Web and developer tools
-  language: Python
-- title: qiklog
-  url: https://github.com/datadesk/latimes-qiklog
-  description: A simplified wrapper for Python's logging module.
-  kind: Packages
   topic: Web and developer tools
   language: Python
 - title: questionheds
@@ -1469,7 +1481,7 @@ code:
   kind: Bots
   topic: Arts and culture
   language: Python
-- title: Save My News
+- title: savemy.news
   url: https://github.com/palewire/savemy.news
   description: A personal, permanent clipping service for journalists.
   kind: Websites
@@ -1521,12 +1533,6 @@ code:
   kind: Observable notebooks
   topic: Data visualization
   language: JavaScript
-- title: statestyle
-  url: https://github.com/datadesk/latimes-statestyle
-  description: A Python library that standardizes the names of U.S. states.
-  kind: Packages
-  topic: Maps and geography
-  language: Python
 - title: storysniffer
   url: https://github.com/palewire/storysniffer
   description: Inspect a URL and estimate if it links to news story.
@@ -1551,6 +1557,18 @@ code:
   kind: Websites
   topic: Arts and culture
   language: Python
+- title: sva-dvc-3342a-slide-deck
+  url: https://github.com/palewire/sva-dvc-3342a-slide-deck
+  description: Reusable SVA lecture deck starter built with SvelteKit and Reveal.js.
+  kind: Templates
+  topic: Teaching and journalism
+  language: JavaScript
+- title: sva-dvc-3342a-truth-telling-101
+  url: https://github.com/palewire/sva-dvc-3342a-truth-telling-101
+  description: A continuing education syllabus for data journalism at the School of Visual Arts.
+  kind: Lessons
+  topic: Teaching and journalism
+  language: JavaScript
 - title: swana-census-analysis
   url: https://github.com/datadesk/swana-census-analysis
   description: An analysis of whether the census should count Arabs and Iranians as white.
@@ -1603,18 +1621,6 @@ code:
   kind: Observable notebooks
   topic: News and archiving
   language: JavaScript
-- title: Truth-Telling 101
-  url: https://github.com/palewire/sva-dvc-3342a-truth-telling-101
-  description: A continuing education syllabus for data journalism at the School of Visual Arts.
-  kind: Lessons
-  topic: Teaching and journalism
-  language: JavaScript
-- title: Truth-Telling 101 slide-deck starter
-  url: https://github.com/palewire/sva-dvc-3342a-slide-deck
-  description: Reusable SVA lecture deck starter built with SvelteKit and Reveal.js.
-  kind: Templates
-  topic: Teaching and journalism
-  language: JavaScript
 - title: tulips-and-chimneys
   url: https://github.com/palewire/tulips-and-chimneys
   description: Page scans of E.E. Cummings’ first published book of verse.
@@ -1631,7 +1637,7 @@ code:
   description: The glossy map on display in the Los Angeles transit hub.
   kind: Data and scrapers
   topic: Transportation
-- title: upload-data-to-biglocalnews-org
+- title: upload-files
   url: https://github.com/biglocalnews/upload-files
   description: Upload comma-delimited files to biglocalnews.org in your GitHub Action.
   kind: Data and scrapers
@@ -1643,62 +1649,62 @@ code:
   kind: Packages
   topic: Web and developer tools
   language: Python
-- title: us-ca-butte_county-addresses_parcels_roads-shp
+- title: us-ca-butte-county-addresses-parcels-roads-shp
   url: https://github.com/datadesk/us-ca-butte_county-addresses_parcels_roads-shp
   description: SHP files of addresses, parcels and roads received in a public record request from Butte County, California.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-el_dorado_county-currprcl-shp
+- title: us-ca-el-dorado-county-currprcl-shp
   url: https://github.com/datadesk/us-ca-el_dorado_county-currprcl-shp
   description: SHP file of parcels with situs address attached provided via public records request by local government in El Dorado County California.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-lake_county-situs_parcels-shp
+- title: us-ca-lake-county-situs-parcels-shp
   url: https://github.com/datadesk/us-ca-lake_county-situs_parcels-shp
   description: SHP file of parcels with situs address attached provided via public records request by local government in Lake County California.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-lassen_county-situs_parcels-shp
+- title: us-ca-lassen-county-situs-parcels-shp
   url: https://github.com/datadesk/us-ca-lassen_county-situs_parcels-shp
   description: SHP file of parcels with situs address attached provided via public records request by local government in Lassen County California.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-madera_county-situs-shp
+- title: us-ca-madera-county-situs-shp
   url: https://github.com/datadesk/us-ca-madera_county-situs-shp
   description: SHP file of address points provided via public records request by local government in Madera County California.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-orange_county-situs_parcels-shp
+- title: us-ca-orange-county-situs-parcels-shp
   url: https://github.com/datadesk/us-ca-orange_county-situs_parcels-shp
   description: A SHP file of parcel polygons downloaded from Orange County California's public website.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-san_joaquin_county-situs_parcels-shp
+- title: us-ca-san-joaquin-county-situs-parcels-shp
   url: https://github.com/datadesk/us-ca-san_joaquin_county-situs_parcels-shp
   description: SHP file of parcels with situs address attached provided via public records request by local government in San Joaquin County California.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-santa_clara_county-gis-shp
+- title: us-ca-santa-clara-county-gis-shp
   url: https://github.com/datadesk/us-ca-santa_clara_county-gis-shp
   description: SHP files downloaded from Santa Clara County California's password-protected GIS repository.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-santa_cruz_county-PointAddress_SC-shp
+- title: us-ca-santa-cruz-county-pointaddress-sc-shp
   url: https://github.com/datadesk/us-ca-santa_cruz_county-PointAddress_SC-shp
   description: SHP file of address points provided via public records request by local government inSanta Cruz County California.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-shasta_county-ShastaCountySitusPoints-shp
+- title: us-ca-shasta-county-shastacountysituspoints-shp
   url: https://github.com/datadesk/us-ca-shasta_county-ShastaCountySitusPoints-shp
   description: SHP file of address points provided via public records request by Shasta County government.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-sonoma-county-sc_base_adr_addresses-shp
+- title: us-ca-sonoma-county-sc-base-adr-addresses-shp
   url: https://github.com/datadesk/us-ca-sonoma-county-sc_base_adr_addresses-shp
   description: SHP file of parcels with situs address attached provided via public records request by local government in Sonoma County California.
   kind: Data and scrapers
   topic: Maps and geography
-- title: us-ca-yuba_county-AddressPoints-shp
+- title: us-ca-yuba-county-addresspoints-shp
   url: https://github.com/datadesk/us-ca-yuba_county-AddressPoints-shp
   description: SHP file of address points provided via public records request by local government in Yuba County California.
   kind: Data and scrapers
@@ -1777,12 +1783,6 @@ code:
   kind: Packages
   topic: News and archiving
   language: Python
-- title: Wheel of Feedback
-  url: https://github.com/palewire/cuny-jour-critique-wheel
-  description: An interactive tool for randomly managing classroom critiques.
-  kind: Websites
-  topic: Teaching and journalism
-  language: JavaScript
 - title: wnyc-radio-archive-transcriber
   url: https://github.com/palewire/wnyc-radio-archive-transcriber
   description: Scrape and transcribe thousands of audio files for free using Python, OpenAI's Whisper, and GitHub Actions.
