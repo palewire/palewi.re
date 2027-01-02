@@ -3,28 +3,27 @@
 import argparse
 from pathlib import Path
 
-from coltrane.content_loaders import group_code, load_code
+from coltrane.content_loaders import load_code
 
-MARKER = "## Table of contents"
+MARKERS = ("## Table of contents", "## Code")
 
 
 def build_readme(current: str) -> str:
     """Build a new README from the code catalog.
 
     Args:
-        current: The current README. Text above the table of contents is kept.
+        current: The current README. Text above the code list is kept.
 
     Returns:
         The new README as Markdown. Example: build_readme("## Hello.") starts with "## Hello.".
     """
-    categories = group_code(load_code())
-    lines = [current.split(MARKER)[0].rstrip(), "", MARKER, ""]
-    lines += [f"+ [{category.title}](#{category.slug})" for category in categories]
-    for category in categories:
-        lines += ["", f"## {category.title}", "", "repo | description", ":----------- | :------------"]
-        for project in category.object_list:
-            description = project.description.replace("|", "\\|")
-            lines.append(f"[{project.title}]({project.url}) | {description}")
+    intro = current
+    for marker in MARKERS:
+        intro = intro.split(marker)[0]
+    lines = [intro.rstrip(), "", "## Code", "", "Project | Description | Type", ":------ | :---------- | :---"]
+    for project in load_code():
+        description = project.description.replace("|", "\\|")
+        lines.append(f"[{project.title}]({project.url}) | {description} | {project.type}")
     return "\n".join(lines) + "\n"
 
 
