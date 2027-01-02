@@ -12,16 +12,13 @@
 
   const update = () => {
     const words = form.elements.q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0;
     for (const item of items) {
       const text = item.textContent.toLowerCase();
       const match =
         words.every((word) => text.includes(word)) &&
         names.every((name) => !form.elements[name].value || item.dataset[name] === form.elements[name].value);
       item.hidden = !match;
-      if (match) shown += 1;
     }
-    form.querySelector(".code-filter-count").textContent = `Showing ${shown} of ${items.length} projects`;
   };
 
   form.addEventListener("input", update);

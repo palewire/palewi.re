@@ -1490,12 +1490,6 @@ ul.bullets li {
   outline-offset: 2px;
 }
 
-.code-filter-count {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--color-link);
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
