@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from coltrane.content_loaders import (
+    CODE_KINDS,
     ContentError,
     Doc,
     group_apps,
@@ -145,13 +146,7 @@ def test_code_yaml_loads_as_one_alphabetical_catalog():
     assert [project.title.casefold() for project in projects] == sorted(
         project.title.casefold() for project in projects
     )
-    assert [category.title for category in group_code(projects)] == [
-        "Python",
-        "JavaScript",
-        "Data",
-        "Other",
-        "Inactive",
-    ]
+    assert [category.title for category in group_code(projects)] == list(CODE_KINDS)
 
 
 def test_code_yaml_includes_nominated_repositories():
@@ -225,8 +220,8 @@ def test_code_rejects_duplicate_titles(tmp_path):
     path = tmp_path / "code.yaml"
     path.write_text(
         "code:\n"
-        "  - title: Example\n    type: python\n    url: https://github.com/example/one\n"
-        "  - title: example\n    type: python\n    url: https://github.com/example/two\n"
+        "  - title: Example\n    kind: Packages\n    topic: Elections\n    url: https://github.com/example/one\n"
+        "  - title: example\n    kind: Packages\n    topic: Elections\n    url: https://github.com/example/two\n"
     )
 
     with pytest.raises(ContentError, match="duplicate code project title"):

@@ -1458,3 +1458,26 @@ ul.bullets li {
   margin-top: 1.25rem;
   font-size: 1.15em;
 }
+
+.code-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1em;
+  margin: 1em 0;
+}
+
+.code-filter[hidden],
+.code-category[hidden],
+.code-category li[hidden] {
+  display: none;
+}
+
+.code-filter input,
+.code-filter select {
+  max-width: 100%;
+}
+
+.code-filter-count {
+  flex-basis: 100%;
+  margin: 0;
+}

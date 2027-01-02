@@ -1,0 +1,40 @@
+{% extends "coltrane/catalog_list.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="interiorlist twelvecol last">
+        <h1>{{ page_title }}</h1>
+        <p class="description">{{ page_description }}</p>
+        <form class="code-filter" role="search" aria-label="Filter code projects" hidden>
+            <label>Search <input type="search" name="q" autocomplete="off"></label>
+            <label>Kind <select name="kind"><option value="">All</option></select></label>
+            <label>Topic <select name="topic"><option value="">All</option></select></label>
+            <label>Language <select name="language"><option value="">All</option></select></label>
+            <p class="code-filter-count" aria-live="polite"></p>
+        </form>
+        {% for category in category_list %}
+        <section id="{{ category.slug }}" class="code-category">
+            <div class="row">
+                <h2 class="section-hed twelvecol last">
+                    {{ category.title }}
+                </h2>
+            </div>
+            <ul class="catalog-list">
+            {% for object in category.object_list %}
+                <li class="row">
+                    <article class="listitem twelvecol last" data-kind="{{ object.kind }}" data-topic="{{ object.topic }}" data-language="{{ object.language }}">
+                        <a href="{{ object.url }}">{{ object.title }}</a>
+                        {% if object.description %} • {{ object.description }}{% endif %}
+                    </article>
+                </li>
+            {% endfor %}
+            </ul>
+        </section>
+        {% endfor %}
+    </div>
+{% endblock %}
+
+{% block extrabottom %}
+    {{ block.super }}
+    <script src="{% static 'code-filter.js' %}" defer></script>
+{% endblock %}
