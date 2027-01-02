@@ -2,12 +2,12 @@
 (() => {
   const form = document.querySelector(".code-filter");
   if (!form) return;
-  const items = [...document.querySelectorAll(".code-category li")];
+  const items = [...document.querySelectorAll(".code-project")];
   const sections = [...document.querySelectorAll(".code-category")];
   const names = ["kind", "topic", "language"];
 
   for (const name of names) {
-    let values = [...new Set(items.map((item) => item.firstElementChild.dataset[name]).filter(Boolean))];
+    let values = [...new Set(items.map((item) => item.dataset[name]).filter(Boolean))];
     if (name !== "kind") values = values.sort();
     for (const value of values) form.elements[name].add(new Option(value, value));
   }
@@ -19,11 +19,11 @@
       const text = item.textContent.toLowerCase();
       const match =
         words.every((word) => text.includes(word)) &&
-        names.every((name) => !form.elements[name].value || item.firstElementChild.dataset[name] === form.elements[name].value);
+        names.every((name) => !form.elements[name].value || item.dataset[name] === form.elements[name].value);
       item.hidden = !match;
       if (match) shown += 1;
     }
-    for (const section of sections) section.hidden = !section.querySelector("li:not([hidden])");
+    for (const section of sections) section.hidden = !section.querySelector(".code-project:not([hidden])");
     form.querySelector(".code-filter-count").textContent = `Showing ${shown} of ${items.length} projects`;
   };
 

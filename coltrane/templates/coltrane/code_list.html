@@ -6,32 +6,30 @@
         <h1>{{ page_title }}</h1>
         <p class="description">{{ page_description }}</p>
         <form class="code-filter" role="search" aria-label="Filter code projects" hidden>
-            <label>Search <input type="search" name="q" autocomplete="off"></label>
-            <label>Kind <select name="kind"><option value="">All</option></select></label>
-            <label>Topic <select name="topic"><option value="">All</option></select></label>
-            <label>Language <select name="language"><option value="">All</option></select></label>
-            <button type="submit">Search</button>
+            <input type="search" name="q" placeholder="Search" aria-label="Search" autocomplete="off">
+            <select name="kind" aria-label="Kind"><option value="">All kinds</option></select>
+            <select name="topic" aria-label="Topic"><option value="">All topics</option></select>
+            <select name="language" aria-label="Language"><option value="">All languages</option></select>
+            <button type="submit" class="visually-hidden">Search</button>
             <p class="code-filter-count" aria-live="polite"></p>
         </form>
-        {% for category in category_list %}
-        <section id="{{ category.slug }}" class="code-category">
-            <div class="row">
-                <h2 class="section-hed twelvecol last">
-                    {{ category.title }}
-                </h2>
-            </div>
-            <ul class="catalog-list">
-            {% for object in category.object_list %}
-                <li class="row">
-                    <article class="listitem twelvecol last" data-kind="{{ object.kind }}" data-topic="{{ object.topic }}" data-language="{{ object.language }}">
-                        <a href="{{ object.url }}">{{ object.title }}</a>
-                        {% if object.description %} • {{ object.description }}{% endif %}
-                    </article>
-                </li>
+        <table class="code-table">
+            <thead>
+                <tr><th scope="col">Project</th><th scope="col">Description</th><th scope="col">Topic</th></tr>
+            </thead>
+            {% for category in category_list %}
+            <tbody id="{{ category.slug }}" class="code-category">
+                <tr class="code-kind"><td colspan="3"><h2>{{ category.title }}</h2></td></tr>
+                {% for object in category.object_list %}
+                <tr class="code-project" data-kind="{{ object.kind }}" data-topic="{{ object.topic }}" data-language="{{ object.language }}">
+                    <td><a href="{{ object.url }}">{{ object.title }}</a></td>
+                    <td>{{ object.description }}</td>
+                    <td>{{ object.topic }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
             {% endfor %}
-            </ul>
-        </section>
-        {% endfor %}
+        </table>
     </div>
 {% endblock %}
 

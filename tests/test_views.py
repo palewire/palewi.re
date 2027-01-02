@@ -117,7 +117,7 @@ def test_list_pages_use_page_specific_metadata_descriptions(client, page, expect
         ("/posts/", "68be4f004d91318944c1dae43493d32a459429d9bbfceb1792f9b0cea50e69a4"),
         ("/clips/", "219788323a46e228973eea94c9d74a2978bc7dc1795642136a55fc47b7de3edb"),
         ("/apps/", "c88834c1932ea39ef81997daf901c9d3b87a13acb3027577ad9d1bc3700c554f"),
-        ("/code/", "e9ad0d0db7d2f891e64da9f283e3857a23651bab9e16d1472058a6c3b05d2163"),
+        ("/code/", "e1dff3d46588959ca7abfe510c1e3ea6179926659e286f1f7b7a223fad39e072"),
         ("/guides/", "4fc9fd13a05ecd20479fd289a7afd09f6cfd85ce97c72263d41aa80fae23b8a0"),
         ("/docs/", "bced3578a4a815d297afebd115ce705f82f366e5807eab902af66ad5f332a5b3"),
         ("/talks/", "48380cd16844c2168e95c4a43eb02dd123e547cd18462a9b652625b5f2b0b23d"),
@@ -128,12 +128,19 @@ def test_list_page_visible_text_is_preserved(client, page, expected_digest):
     assert main_text_digest(client.get(page).content.decode()) == expected_digest
 
 
-@pytest.mark.parametrize("page", ["/posts/", "/clips/", "/apps/", "/code/", "/guides/", "/docs/", "/talks/", "/bots/"])
+@pytest.mark.parametrize("page", ["/posts/", "/clips/", "/apps/", "/guides/", "/docs/", "/talks/", "/bots/"])
 def test_list_pages_use_semantic_lists(client, page):
     content = client.get(page).content.decode()
 
     assert '<ul class="catalog-list">' in content
     assert '<li class="row">' in content
+
+
+def test_code_page_uses_a_table(client):
+    content = client.get("/code/").content.decode()
+
+    assert '<table class="code-table">' in content
+    assert '<th scope="col">Project</th>' in content
 
 
 def test_catalog_and_chronological_pages_use_heading_hierarchy(client):
