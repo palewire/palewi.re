@@ -220,8 +220,8 @@ def test_code_rejects_duplicate_titles(tmp_path):
     path = tmp_path / "code.yaml"
     path.write_text(
         "code:\n"
-        "  - title: Example\n    kind: Packages\n    topic: Elections\n    url: https://github.com/example/one\n"
-        "  - title: example\n    kind: Packages\n    topic: Elections\n    url: https://github.com/example/two\n"
+        "  - title: Example\n    kind: Examples\n    topic: Elections\n    url: https://github.com/example/one\n"
+        "  - title: example\n    kind: Examples\n    topic: Elections\n    url: https://github.com/example/two\n"
     )
 
     with pytest.raises(ContentError, match="duplicate code project title"):

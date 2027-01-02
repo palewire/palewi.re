@@ -22,21 +22,16 @@ code:
   description: The official logos of the U.S. Air Force's 557th Weather Wing units, obtained via a Freedom of Information Act request.
   kind: Data and scrapers
   topic: Space and radio
-- title: actions
-  url: https://github.com/marketplace/actions/upload-files-to-an-archive-org-item
-  description: Upload files to an archive.org item.
-  kind: Other
-  topic: Web and developer tools
 - title: air-quality-index
   url: https://github.com/datadesk/air-quality-index
   description: Download air quality index data from AirNow.
-  kind: Packages
+  kind: Data downloaders
   topic: Climate, weather and disasters
   language: Python
 - title: altair
   url: https://github.com/vega/altair
   description: Declarative statistical visualization library for Python.
-  kind: Packages
+  kind: Python libraries
   topic: Data visualization
   language: Python
 - title: altair-column-sort-example
@@ -60,7 +55,7 @@ code:
 - title: altair-latimes
   url: https://github.com/datadesk/altair-latimes
   description: A Los Angeles Times theme for Python's Altair statistical visualization library.
-  kind: Packages
+  kind: Python libraries
   topic: Data visualization
   language: Python
 - title: amateur-satellite-database
@@ -95,13 +90,13 @@ code:
 - title: archiveis
   url: https://github.com/palewire/archiveis
   description: A simple Python wrapper for the archive.is capturing service.
-  kind: Packages
+  kind: API clients
   topic: News and archiving
   language: Python
 - title: atcf-data-parser
   url: https://github.com/palewire/atcf-data-parser
   description: Parser for the a-deck data posted online by the Automated Tropical Cyclone Forecasting System.
-  kind: Packages
+  kind: Data downloaders
   topic: Climate, weather and disasters
   language: Python
 - title: baseball-notebooks
@@ -119,7 +114,7 @@ code:
 - title: bln-python-client
   url: https://github.com/biglocalnews/bln-python-client
   description: Python client for the biglocalnews.org API.
-  kind: Packages
+  kind: API clients
   topic: News and archiving
   language: Python
 - title: bluesky-search
@@ -136,7 +131,7 @@ code:
 - title: calfire-wildfires
   url: https://github.com/datadesk/calfire-wildfires
   description: Download wildfires data from CalFire.
-  kind: Packages
+  kind: Data downloaders
   topic: Climate, weather and disasters
   language: Python
 - title: california-business-entities
@@ -247,19 +242,19 @@ code:
 - title: census-data-aggregator
   url: https://github.com/datadesk/census-data-aggregator
   description: Combine U.S. census data responsibly.
-  kind: Packages
+  kind: Python libraries
   topic: Census and demographics
   language: Python
 - title: census-data-downloader
   url: https://github.com/datadesk/census-data-downloader
   description: Download U.S. census data and reformat it for humans.
-  kind: Packages
+  kind: Data downloaders
   topic: Census and demographics
   language: Python
 - title: census-error-analyzer
   url: https://github.com/datadesk/census-error-analyzer
   description: Analyze the margin of error in U.S. census data.
-  kind: Packages
+  kind: Python libraries
   topic: Census and demographics
   language: Python
 - title: census-hard-to-map-analysis
@@ -271,19 +266,19 @@ code:
 - title: census-map-consolidator
   url: https://github.com/datadesk/census-map-consolidator
   description: Combine Census blocks into new shapes.
-  kind: Packages
+  kind: Python libraries
   topic: Census and demographics
   language: Python
 - title: census-map-downloader
   url: https://github.com/datadesk/census-map-downloader
   description: Easily download U.S. census maps.
-  kind: Packages
+  kind: Data downloaders
   topic: Census and demographics
   language: Python
 - title: censusbatchgeocoder
   url: https://github.com/palewire/censusbatchgeocoder
   description: A simple Python wrapper for U.S. Census Geocoding Services API batch service.
-  kind: Packages
+  kind: API clients
   topic: Census and demographics
   language: Python
 - title: cfb-gap-analysis
@@ -346,7 +341,7 @@ code:
 - title: cpi
   url: https://github.com/palewire/cpi
   description: Quickly adjust U.S. dollars for inflation using the Consumer Price Index (CPI).
-  kind: Packages
+  kind: Python libraries
   topic: Economy and business
   language: Python
 - title: cubs-opening-day-analysis
@@ -398,7 +393,7 @@ code:
 - title: datawrapper
   url: https://github.com/chekos/Datawrapper/
   description: A light-weight wrapper for the Datawrapper API.
-  kind: Packages
+  kind: API clients
   topic: Data visualization
   language: Python
 - title: datawrapper-json-bookmarklet
@@ -409,7 +404,7 @@ code:
 - title: datawrapper-mcp
   url: https://github.com/palewire/datawrapper-mcp
   description: An independent MCP server for creating Datawrapper charts, now replaced by Datawrapper's official one.
-  kind: Packages
+  kind: Developer tools
   topic: AI tools
   language: Python
 - title: datawrapper-openclaw
@@ -439,49 +434,49 @@ code:
 - title: django-a-matter
   url: https://github.com/palewire/django-a-matter
   description: An app for authoring background biographical matter on newsworthy people.
-  kind: Packages
+  kind: Django apps
   topic: News and archiving
   language: Python
 - title: django-anss-archive
   url: https://github.com/palewire/django-anss-archive
   description: Archive real-time earthquake notifications from the USGS's Advanced National Seismic System.
-  kind: Packages
+  kind: Django apps
   topic: Climate, weather and disasters
   language: Python
 - title: django-autoarchive
   url: https://github.com/palewire/django-autoarchive
   description: Django helpers for automatically archiving URLs.
-  kind: Packages
+  kind: Django apps
   topic: News and archiving
   language: Python
 - title: django-bakery
   url: https://github.com/palewire/django-bakery
   description: A set of helpers for baking your Django site out as flat files.
-  kind: Packages
+  kind: Django apps
   topic: Web and developer tools
   language: Python
 - title: django-bigbuild
   url: https://github.com/datadesk/django-bigbuild
   description: The open-source engine that powers the Los Angeles Times Data Desk's system for publishing standalone pages.
-  kind: Packages
+  kind: Django apps
   topic: News and archiving
   language: Python
 - title: django-calaccess-campaign-browser
   url: https://github.com/palewire/django-calaccess-campaign-browser
   description: A Django app to refine, review and republish campaign finance data drawn from the California Secretary of State’s CAL-ACCESS database.
-  kind: Packages
+  kind: Django apps
   topic: Campaign finance and lobbying
   language: Python
 - title: django-calaccess-cookbook
   url: https://github.com/palewire/django-calaccess-cookbook
   description: A Chef cookbook and Fabfile for deploying the California Civic Data Coalition's applications for analyzing the California Secretary of State’s CAL-ACCESS database on Amazon Web Services.
-  kind: Packages
+  kind: Developer tools
   topic: Campaign finance and lobbying
   language: Python
 - title: django-calaccess-docker
   url: https://github.com/palewire/django-calaccess-docker
   description: A standalone Docker stack serving the California Civic Data Coalition's applications for analyzing the California Secretary of State’s CAL-ACCESS database.
-  kind: Packages
+  kind: Developer tools
   topic: Campaign finance and lobbying
 - title: django-calaccess-downloads-website
   url: https://github.com/palewire/django-calaccess-downloads-website
@@ -492,13 +487,13 @@ code:
 - title: django-calaccess-lobbying-browser
   url: https://github.com/palewire/django-calaccess-lobbying-browser
   description: A simple Django app browse California lobbying activity data from CAL-ACCESS.
-  kind: Packages
+  kind: Django apps
   topic: Campaign finance and lobbying
   language: Python
 - title: django-calaccess-processed-data
   url: https://github.com/palewire/django-calaccess-processed-data
   description: A Django app to transform and refine campaign-finance data from the California Secretary of State’s CAL-ACCESS database.
-  kind: Packages
+  kind: Django apps
   topic: Campaign finance and lobbying
   language: Python
 - title: django-calaccess-project-template
@@ -510,13 +505,13 @@ code:
 - title: django-calaccess-raw-data
   url: https://github.com/palewire/django-calaccess-raw-data
   description: A Django app to download, extract and load campaign finance and lobbying activity data from the California Secretary of State's CAL-ACCESS database.
-  kind: Packages
+  kind: Django apps
   topic: Campaign finance and lobbying
   language: Python
 - title: django-calaccess-scraped-data
   url: https://github.com/palewire/django-calaccess-scraped-data
   description: A Django app to scrape campaign-finance data from the California Secretary of State’s CAL-ACCESS website.
-  kind: Packages
+  kind: Django apps
   topic: Campaign finance and lobbying
   language: Python
 - title: django-calaccess-technical-documentation
@@ -528,13 +523,13 @@ code:
 - title: django-correx
   url: https://github.com/palewire/django-correx
   description: A set of models and template tags for pulling in lists of content changes across applications.
-  kind: Packages
+  kind: Django apps
   topic: Web and developer tools
   language: Python
 - title: django-greeking
   url: https://github.com/palewire/django-greeking
   description: Django template tools for printing filler, a technique from the days of hot type known as greeking.
-  kind: Packages
+  kind: Django apps
   topic: Web and developer tools
   language: Python
 - title: django-heroku-template
@@ -546,25 +541,25 @@ code:
 - title: django-internetarchive-storage
   url: https://github.com/palewire/django-internetarchive-storage
   description: A custom Django storage system for Internet Archive collections.
-  kind: Packages
+  kind: Django apps
   topic: Web and developer tools
   language: Python
 - title: django-memento-framework
   url: https://github.com/palewire/django-memento-framework
   description: A set for helpers for Django web sites to enable the Memento framework for time-based access.
-  kind: Packages
+  kind: Django apps
   topic: News and archiving
   language: Python
 - title: django-orchestral-motion-db
   url: https://github.com/orchestral-motion/django-orchestral-motion-db
   description: A Django channels app for receiving live motion data from an accelerometer.
-  kind: Packages
+  kind: Websites
   topic: Sports
   language: Python
 - title: django-postgres-copy
   url: https://github.com/palewire/django-postgres-copy
   description: Quickly import and export delimited data with Django support for PostgreSQL's COPY command.
-  kind: Packages
+  kind: Django apps
   topic: Web and developer tools
   language: Python
 - title: django-project-template
@@ -576,31 +571,31 @@ code:
 - title: django-rapture
   url: https://github.com/palewire/django-rapture
   description: An archive of the Rapture Index at raptureready.com.
-  kind: Packages
+  kind: Django apps
   topic: Arts and culture
   language: Python
 - title: django-softhyphen
   url: https://github.com/datadesk/django-softhyphen
   description: A Python library for hyphenating HTML in your Django project.
-  kind: Packages
+  kind: Django apps
   topic: Web and developer tools
   language: Python
 - title: django-swineflu
   url: https://github.com/palewire/django-swineflu
   description: A quick and dirty data dump of the H1N1 flu vaccine locations that LA County public health currently buries in a PDF.
-  kind: Packages
+  kind: Django apps
   topic: Public safety and health
   language: Python
 - title: django-urlarchivefield
   url: https://github.com/palewire/django-urlarchivefield
   description: A custom Django model field that automatically archives a URL.
-  kind: Packages
+  kind: Django apps
   topic: News and archiving
   language: Python
 - title: django-yamlfield
   url: https://github.com/palewire/django-yamlfield
   description: A Django database field for storing YAML data.
-  kind: Packages
+  kind: Django apps
   topic: Web and developer tools
   language: Python
 - title: dorling-cartogram-example
@@ -788,7 +783,7 @@ code:
 - title: geodataframe-to-pmtiles
   url: https://github.com/palewire/geodataframe-to-pmtiles
   description: Write PMTiles archives from GeoPandas GeoDataFrames with a Python API.
-  kind: Packages
+  kind: Python libraries
   topic: Maps and geography
   language: Python
 - title: geomac-wildfires
@@ -870,7 +865,7 @@ code:
 - title: inciweb-wildfires
   url: https://github.com/datadesk/inciweb-wildfires
   description: Download wildfire data from inciweb.
-  kind: Packages
+  kind: Data downloaders
   topic: Climate, weather and disasters
   language: Python
 - title: inglewood-inventory
@@ -882,9 +877,14 @@ code:
 - title: install-python-pipenv-pipfile
   url: https://github.com/palewire/install-python-pipenv-pipfile
   description: Easily install Python, pipenv and Pipfile packages in your GitHub Action.
-  kind: Packages
+  kind: GitHub Actions
   topic: Web and developer tools
   language: Python
+- title: internet-archive-upload
+  url: https://github.com/marketplace/actions/upload-files-to-an-archive-org-item
+  description: Upload files to an archive.org item.
+  kind: GitHub Actions
+  topic: Web and developer tools
 - title: iowa-dorling
   url: https://observablehq.com/@palewire/dorling-cartogram-of-iowa-county-populations?collection=@palewire/maps
   description: An example of a Dorling cartogram mapping the population of Iowa's 99 counties.
@@ -900,7 +900,7 @@ code:
 - title: ipsos-credibility-interval
   url: https://github.com/palewire/ipsos-credibility-interval
   description: Calculate Bayesian credibility intervals for online polling using the Ipsos method.
-  kind: Packages
+  kind: Python libraries
   topic: Elections
   language: Python
 - title: ire-archive-backend
@@ -935,7 +935,7 @@ code:
 - title: isobands
   url: https://github.com/palewire/isobands
   description: An easy way to make filled contour maps with Python.
-  kind: Packages
+  kind: Python libraries
   topic: Maps and geography
   language: Python
 - title: judge-home-run-analysis
@@ -1019,7 +1019,7 @@ code:
 - title: latimes-calculate
   url: https://github.com/datadesk/latimes-calculate
   description: Some simple math we use to do journalism.
-  kind: Packages
+  kind: Python libraries
   topic: Teaching and journalism
   language: Python
 - title: latimes-document-stacker
@@ -1031,37 +1031,37 @@ code:
 - title: latimes-mappingla-api
   url: https://github.com/datadesk/latimes-mappingla-api
   description: A Python wrapper for accessing the Mapping L.A. Boundaries API.
-  kind: Packages
+  kind: API clients
   topic: Maps and geography
   language: Python
 - title: latimes-pluggablemaps-lametrorail
   url: https://github.com/datadesk/latimes-pluggablemaps-lametrorail
   description: A pluggable GeoDjango app mapping the Los Angeles Metro Rail system.
-  kind: Packages
+  kind: Django apps
   topic: Maps and geography
   language: Python
 - title: latimes-pluggablemaps-uscounties
   url: https://github.com/datadesk/latimes-pluggablemaps-uscounties
   description: A pluggable GeoDjango app with the boundaries of United States counties.
-  kind: Packages
+  kind: Django apps
   topic: Maps and geography
   language: Python
 - title: latimes-pluggablemaps-usstates
   url: https://github.com/datadesk/latimes-pluggablemaps-usstates
   description: A pluggable GeoDjango app with the boundaries of all states in the United States of America. Geography, loosely coupled.
-  kind: Packages
+  kind: Django apps
   topic: Maps and geography
   language: Python
 - title: latimes-qiklog
   url: https://github.com/datadesk/latimes-qiklog
   description: A simplified wrapper for Python's logging module.
-  kind: Packages
+  kind: Python libraries
   topic: Web and developer tools
   language: Python
 - title: latimes-statestyle
   url: https://github.com/datadesk/latimes-statestyle
   description: A Python library that standardizes the names of U.S. states.
-  kind: Packages
+  kind: Python libraries
   topic: Maps and geography
   language: Python
 - title: latimes-table-stacker
@@ -1124,7 +1124,7 @@ code:
 - title: mlbcolors
   url: https://github.com/palewire/mlbcolors
   description: Easy access to the official colors of every team in Major League Baseball.
-  kind: Packages
+  kind: Python libraries
   topic: Sports
   language: Python
 - title: moneyinpolitics.wtf
@@ -1142,7 +1142,7 @@ code:
 - title: nasa-wildfires
   url: https://github.com/datadesk/nasa-wildfires
   description: Download wildfire data from NASA satellites.
-  kind: Packages
+  kind: Data downloaders
   topic: Climate, weather and disasters
   language: Python
 - title: native-american-census-analysis
@@ -1160,7 +1160,7 @@ code:
 - title: news-homepages-runner
   url: https://github.com/palewire/news-homepages-runner
   description: A task runner for the homepages.news open-source archive.
-  kind: Packages
+  kind: Developer tools
   topic: News and archiving
   language: Python
 - title: nicar18-datadesk-family-reunion
@@ -1187,7 +1187,7 @@ code:
 - title: nifc-wildfires
   url: https://github.com/datadesk/nifc-wildfires
   description: Download wildfires data from NIFC.
-  kind: Packages
+  kind: Data downloaders
   topic: Climate, weather and disasters
   language: Python
 - title: nl-west-2022-race-analysis
@@ -1210,7 +1210,7 @@ code:
 - title: noaa-wildfires
   url: https://github.com/datadesk/noaa-wildfires
   description: Download wildfires data from NOAA satellites.
-  kind: Packages
+  kind: Data downloaders
   topic: Climate, weather and disasters
   language: Python
 - title: notmuch-scribe
@@ -1244,13 +1244,13 @@ code:
 - title: nws-aurora
   url: https://github.com/palewire/nws-aurora
   description: Download forecast data for Aurora Borealis and Aurora Australis from the National Weather Service.
-  kind: Packages
+  kind: Data downloaders
   topic: Climate, weather and disasters
   language: Python
 - title: nws-wwa
   url: https://github.com/datadesk/nws-wwa
   description: Download watch, warning and advisory data from the National Weather Service.
-  kind: Packages
+  kind: Data downloaders
   topic: Climate, weather and disasters
   language: Python
 - title: nyc-hpd-bronx-lead-paint-violations
@@ -1354,13 +1354,13 @@ code:
 - title: pastpages2gif
   url: https://github.com/palewire/pastpages2gif
   description: Create an animated GIF from the PastPages news homepage archive.
-  kind: Packages
+  kind: Python libraries
   topic: News and archiving
   language: Python
 - title: population-exposure
   url: https://github.com/palewire/population-exposure
   description: Estimate how many people are in any given area.
-  kind: Packages
+  kind: Python libraries
   topic: Census and demographics
   language: Python
 - title: prefect-flow-template
@@ -1378,7 +1378,7 @@ code:
 - title: pyplacefinder
   url: https://github.com/datadesk/pyplacefinder
   description: A very simple wrapper for Yahoo PlaceFinder.
-  kind: Packages
+  kind: API clients
   topic: Maps and geography
   language: Python
 - title: python-calaccess-notebooks
@@ -1390,31 +1390,31 @@ code:
 - title: python-desknet
   url: https://github.com/datadesk/python-desknet
   description: A simple Python wrapper for the DeskNet API.
-  kind: Packages
+  kind: API clients
   topic: News and archiving
   language: Python
 - title: python-elections
   url: https://github.com/datadesk/python-elections
   description: A Python wrapper for the Associated Press' U.S. election data service.
-  kind: Packages
+  kind: API clients
   topic: Elections
   language: Python
 - title: python-googlegeocoder
   url: https://github.com/palewire/python-googlegeocoder
   description: A simple Python wrapper for version three of Google's geocoder API.
-  kind: Packages
+  kind: API clients
   topic: Maps and geography
   language: Python
 - title: python-lametro-api
   url: https://github.com/datadesk/python-lametro-api
   description: A simple Python wrapper for the L.A. Metro’s API for bus stops, routes and vehicles.
-  kind: Packages
+  kind: API clients
   topic: Transportation
   language: JavaScript
 - title: python-muckrock
   url: https://github.com/palewire/python-muckrock
   description: A simple Python wrapper for the MuckRock API.
-  kind: Packages
+  kind: API clients
   topic: Government and public records
   language: Python
 - title: python-open-source-template
@@ -1461,7 +1461,7 @@ code:
 - title: reuters-style
   url: https://github.com/palewire/reuters-style
   description: A Python library that formats dates, numbers and text in Reuters style.
-  kind: Packages
+  kind: Python libraries
   topic: Teaching and journalism
   language: Python
 - title: reuters-temperature-storms
@@ -1489,19 +1489,19 @@ code:
 - title: savepagenow
   url: https://github.com/palewire/savepagenow
   description: A simple Python wrapper for archive.org's "Save Page Now" capturing service.
-  kind: Packages
+  kind: API clients
   topic: News and archiving
   language: Python
 - title: scrapy-calaccess-crawler
   url: https://github.com/palewire/scrapy-calaccess-crawler
   description: A Scrapy app to scrape campaign-finance data from the California Secretary of State’s CAL-ACCESS website.
-  kind: Packages
+  kind: Data downloaders
   topic: Campaign finance and lobbying
   language: Python
 - title: setup-gdal
   url: https://github.com/palewire/setup-gdal
   description: GitHub Actions that set up GDAL for uv projects.
-  kind: Packages
+  kind: GitHub Actions
   topic: Web and developer tools
   language: Python
 - title: sopr-activity
@@ -1524,7 +1524,7 @@ code:
 - title: sphinx-palewire-theme
   url: https://github.com/palewire/sphinx-palewire-theme
   description: A Sphinx theme for sites hosted at palewi.re.
-  kind: Packages
+  kind: Developer tools
   topic: Web and developer tools
   language: Python
 - title: spike-chart
@@ -1536,13 +1536,13 @@ code:
 - title: storysniffer
   url: https://github.com/palewire/storysniffer
   description: Inspect a URL and estimate if it links to news story.
-  kind: Packages
+  kind: Python libraries
   topic: News and archiving
   language: Python
 - title: storytracker
   url: https://github.com/palewire/storytracker
   description: Tools for tracking stories on news homepages.
-  kind: Packages
+  kind: Python libraries
   topic: News and archiving
   language: Python
 - title: street-racing-analysis
@@ -1640,13 +1640,13 @@ code:
 - title: upload-files
   url: https://github.com/biglocalnews/upload-files
   description: Upload comma-delimited files to biglocalnews.org in your GitHub Action.
-  kind: Data and scrapers
+  kind: GitHub Actions
   topic: Web and developer tools
   language: Python
 - title: uptime-grove
   url: https://github.com/datadesk/uptime-grove
   description: An Uptime plugin that sends notifications to the Grove.io IRC service.
-  kind: Packages
+  kind: Developer tools
   topic: Web and developer tools
   language: Python
 - title: us-ca-butte-county-addresses-parcels-roads-shp
@@ -1780,7 +1780,7 @@ code:
 - title: webcitation
   url: https://github.com/palewire/webcitation
   description: A simple Python wrapper for the webcitation.org capturing service.
-  kind: Packages
+  kind: API clients
   topic: News and archiving
   language: Python
 - title: wnyc-radio-archive-transcriber
@@ -1791,5 +1791,5 @@ code:
 - title: wordpress-memento-plugin
   url: https://github.com/palewire/wordpress-memento-plugin
   description: A plugin for Wordpress web sites to enable the Memento framework for time-based access.
-  kind: Packages
+  kind: Developer tools
   topic: News and archiving
