@@ -1,0 +1,33 @@
+{% extends "coltrane/catalog_list.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="interiorlist twelvecol last">
+        <h1>{{ page_title }}</h1>
+        <p class="description">{{ page_description }}</p>
+        <form class="code-filter" role="search" aria-label="Filter code projects" hidden>
+            <input type="search" name="q" placeholder="Search" aria-label="Search" autocomplete="off">
+            <select name="type" aria-label="Type"><option value="">All types</option></select>
+            <button type="submit" class="visually-hidden">Search</button>
+        </form>
+        <table class="code-table">
+            <thead>
+                <tr><th scope="col">Project</th><th scope="col">Description</th><th scope="col">Type</th></tr>
+            </thead>
+            <tbody>
+                {% for object in object_list %}
+                <tr class="code-project" data-type="{{ object.type }}">
+                    <td><a href="{{ object.url }}">{{ object.title }}</a></td>
+                    <td>{{ object.description }}</td>
+                    <td>{{ object.type }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
+
+{% block extrabottom %}
+    {{ block.super }}
+    <script src="{% static 'code-filter.js' %}" defer></script>
+{% endblock %}

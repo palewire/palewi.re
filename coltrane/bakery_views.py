@@ -178,6 +178,7 @@ class DocListBuildView(CatalogListBuildView):
 
 
 class CodeListBuildView(CatalogListBuildView):
+    template_name = "coltrane/code_list.html"
     build_path = "code/index.html"
     catalog_heading = ""
     page_description = "Open-source computer programming packages and projects"

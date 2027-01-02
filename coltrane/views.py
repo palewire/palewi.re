@@ -177,7 +177,7 @@ class DocListView(TemplateView):
 
 
 class CodeListView(TemplateView):
-    template_name = "coltrane/catalog_list.html"
+    template_name = "coltrane/code_list.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

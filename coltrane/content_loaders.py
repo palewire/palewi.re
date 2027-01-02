@@ -96,14 +96,15 @@ APP_TYPE_LABELS = {
     "personal": "Personal websites",
     "bot": "Social media bots",
 }
-CODE_TYPES = frozenset({"data", "inactive", "javascript", "other", "python"})
-CODE_TYPE_LABELS = {
-    "python": "Python",
-    "javascript": "JavaScript",
-    "data": "Data",
-    "other": "Other",
-    "inactive": "Inactive",
-}
+# Order here is the order of the sections in the profile README.
+CODE_TYPES = (
+    "Apps and bots",
+    "Libraries and tools",
+    "Lessons and examples",
+    "Analyses",
+    "Data",
+    "Other",
+)
 DOC_TYPES = frozenset({"lesson-plan", "software"})
 LOS_ANGELES = ZoneInfo("America/Los_Angeles")
 POST_FRONT_MATTER_FIELDS = frozenset({"title", "slug", "published_at", "repr_image", "wordpress_id"})
@@ -147,6 +148,15 @@ class CodeProject:
 class CodeCategory:
     title: str
     object_list: list[CodeProject]
+
+    @property
+    def slug(self) -> str:
+        """Build the section anchor.
+
+        Returns:
+            The title in lowercase with hyphens. Example: "Apps and bots" becomes "apps-and-bots".
+        """
+        return self.title.lower().replace(" ", "-")
 
 
 @dataclass(frozen=True)
@@ -640,7 +650,7 @@ def load_code(path: Path | None = None) -> list[CodeProject]:
         project_type = _require_str(record, "type", label)
         if project_type not in CODE_TYPES:
             raise ContentError(
-                f"{label}: code project '{title}' type '{project_type}' must be one of {sorted(CODE_TYPES)}"
+                f"{label}: code project '{title}' type '{project_type}' must be one of {list(CODE_TYPES)}"
             )
         url = _require_http_url(record, "url", label)
         if url in seen_urls:
@@ -653,10 +663,18 @@ def load_code(path: Path | None = None) -> list[CodeProject]:
 
 
 def group_code(projects: Sequence[CodeProject]) -> list[CodeCategory]:
-    """Group code projects using the sections from the GitHub README."""
+    """Group code projects by type.
+
+    Args:
+        projects: The projects to group.
+
+    Returns:
+        One category per type that has projects, in CODE_TYPES order.
+        Example: group_code(load_code())[0].title returns "Apps and bots".
+    """
     return [
-        CodeCategory(title=label, object_list=matching_projects)
-        for project_type, label in CODE_TYPE_LABELS.items()
+        CodeCategory(title=project_type, object_list=matching_projects)
+        for project_type in CODE_TYPES
         if (matching_projects := [project for project in projects if project.type == project_type])
     ]
 

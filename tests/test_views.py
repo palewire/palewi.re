@@ -117,7 +117,7 @@ def test_list_pages_use_page_specific_metadata_descriptions(client, page, expect
         ("/posts/", "68be4f004d91318944c1dae43493d32a459429d9bbfceb1792f9b0cea50e69a4"),
         ("/clips/", "219788323a46e228973eea94c9d74a2978bc7dc1795642136a55fc47b7de3edb"),
         ("/apps/", "c88834c1932ea39ef81997daf901c9d3b87a13acb3027577ad9d1bc3700c554f"),
-        ("/code/", "80c160d09bb8a0b3d27f01d65d2b0071bc292e3d5dde2e9c02f1a6c21d84e2ed"),
+        ("/code/", "a151a7f33956084333d30070d7a5f7bc1de63915da34ad7fee9ae90e26471700"),
         ("/guides/", "4fc9fd13a05ecd20479fd289a7afd09f6cfd85ce97c72263d41aa80fae23b8a0"),
         ("/docs/", "bced3578a4a815d297afebd115ce705f82f366e5807eab902af66ad5f332a5b3"),
         ("/talks/", "48380cd16844c2168e95c4a43eb02dd123e547cd18462a9b652625b5f2b0b23d"),
@@ -128,12 +128,19 @@ def test_list_page_visible_text_is_preserved(client, page, expected_digest):
     assert main_text_digest(client.get(page).content.decode()) == expected_digest
 
 
-@pytest.mark.parametrize("page", ["/posts/", "/clips/", "/apps/", "/code/", "/guides/", "/docs/", "/talks/", "/bots/"])
+@pytest.mark.parametrize("page", ["/posts/", "/clips/", "/apps/", "/guides/", "/docs/", "/talks/", "/bots/"])
 def test_list_pages_use_semantic_lists(client, page):
     content = client.get(page).content.decode()
 
     assert '<ul class="catalog-list">' in content
     assert '<li class="row">' in content
+
+
+def test_code_page_uses_a_table(client):
+    content = client.get("/code/").content.decode()
+
+    assert '<table class="code-table">' in content
+    assert '<th scope="col">Project</th>' in content
 
 
 def test_catalog_and_chronological_pages_use_heading_hierarchy(client):
@@ -925,17 +932,17 @@ def test_work_records_route_to_their_new_sections(client):
     assert "nyc-open-data-monitor" in code
     assert "old-la-photos" in code
     assert "palewi.re" in code
-    assert "Wheel of Feedback" in code
+    assert "cuny-jour-critique-wheel" in code
     assert "Min-Max Rescaling Calculator" in code
     assert "Data loader to generate PNG from canvas" in code
     assert "Ipsos credibility interval calculator" in code
     assert "random-pigeon-gpt" in code
     assert "reuters-jobs" in code
     assert "sanbornmaps" in code
-    assert "Save My News" in code
+    assert "savemy.news" in code
     assert "studs-terkel-podcast" in code
     assert "Updates" not in code
-    assert all(section in code for section in ["Data", "Python", "JavaScript", "Other", "Inactive"])
+    assert all(label in code for label in ["Apps and bots", "Libraries and tools", "Lessons and examples"])
 
     guides = client.get("/guides/").content.decode()
     assert "First Python Notebook" in guides
